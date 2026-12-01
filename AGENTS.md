@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All scoring logic lives in `src/lib/model.ts` as pure functions; UI only renders it — keeps formulas testable and matching the README/Method table.
+- When a formula changes, update the Method table in `src/routes/index.tsx`, README formulas and `src/test/model.test.ts` together — the app promises transparency.
+- Strategy colours are the `--push/--pull/--hybrid` tokens via `strategy-style.ts` — one source for chart and card colours.
