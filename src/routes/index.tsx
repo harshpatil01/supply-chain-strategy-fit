@@ -9,7 +9,7 @@ import { SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, type Inputs, t
 
 const TITLE = "Supply Chain Strategy Fit Explorer — interactive learning prototype";
 const DESC =
-  "A 2026 independent rebuild informed by SRH Hamburg coursework themes: compare push, pull and hybrid postponement on synthetic data with transparent heuristic scores.";
+  "Collaborative SRH Hamburg coursework (2023–2024), independently rebuilt as an interactive demo in 2026: compare push, pull and hybrid postponement on synthetic data.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -101,7 +101,9 @@ function Index() {
       <main>
         {/* Opening spread */}
         <section className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:pt-14">
-          <p className="marker-num">University Project (SRH Hamburg) · Independent 2026 rebuild</p>
+          <p className="marker-num">
+            University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026.
+          </p>
           <h1 className="mt-2 font-display text-lg font-medium sm:text-xl">Supply Chain Strategy Fit Explorer</h1>
           <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <div className="animate-rise min-w-0">
@@ -124,7 +126,7 @@ function Index() {
               <dl className="mt-3 divide-y">
                 <div className="py-2.5">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">01 · Coursework question</dt>
-                  <dd className="mt-1">How a global TV manufacturer could improve production and delivery capability while shifting toward smart products and services. Collaborative SRH Hamburg Supply Chain Planning coursework (Semester 1), paraphrased.</dd>
+                  <dd className="mt-1">How a global TV manufacturer could improve production and delivery capability while shifting toward smart products and services. Collaborative SRH Hamburg Supply Chain Planning coursework (Semester 1, 2023–2024), paraphrased.</dd>
                 </div>
                 <div className="py-2.5">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">02 · Routes proposed (student proposals)</dt>
@@ -134,7 +136,7 @@ function Index() {
                 </div>
                 <div className="py-2.5">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">03 · This demo</dt>
-                  <dd className="mt-1">Explores the push–pull theme only, as an independent heuristic simulator made with Lovable and AI assistance. Fictional company, <strong>fully synthetic data</strong>; not the original case solution, not professional work.</dd>
+                  <dd className="mt-1">Explores the push–pull theme only, as Harsh Patil&rsquo;s independent 2026 rebuild: a heuristic simulator made with Lovable and AI assistance. Fictional company, <strong>fully synthetic data</strong>; not the original case solution, not professional work.</dd>
                 </div>
               </dl>
             </aside>
@@ -298,7 +300,8 @@ function Index() {
           <Marker n="06">Coursework mapping</Marker>
           <h2 className="mt-4 font-display text-4xl font-light">Coursework theme mapping</h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            General themes from SRH Hamburg supply-chain coursework that informed what this prototype lets you explore. No case
+            General themes from the SRH Hamburg supply-chain coursework (2023–2024) that informed what this prototype lets you
+            explore. No case
             text, company names, data, charts, scores or conclusions from any paid case study are reproduced. The four routes in
             the opening are student proposals for discussion — not implemented, verified or measured company outcomes.
           </p>
@@ -325,8 +328,11 @@ function Index() {
 
       <footer className="mx-auto max-w-6xl px-5">
         <div className="space-y-1 border-t-2 rule-strong py-8 text-xs text-muted-foreground">
-          <p>University Project (SRH Hamburg) — rebuilt as an interactive demo in 2026, independently, with Lovable and AI assistance.</p>
-          <p>The original coursework analysis was collaborative. All data is synthetic; the manufacturer is fictional. MIT licence for this rebuild.</p>
+          <p>
+            University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in
+            2026 by Harsh Patil, with Lovable and AI assistance.
+          </p>
+          <p>All data is synthetic; the manufacturer is fictional. MIT licence for this rebuild.</p>
         </div>
       </footer>
     </div>

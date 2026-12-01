@@ -1,6 +1,6 @@
 # Supply Chain Strategy Fit Explorer
 
-**University Project (SRH Hamburg) · Rebuilt as an interactive demo in 2026**
+> University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026.
 
 An interactive learning simulator that asks: *how should a fictional consumer-technology manufacturer balance cost, responsiveness, inventory exposure and operating complexity as demand, product variety and supplier lead times change?* It compares three planning archetypes — **forecast-led push**, **order-led pull** and **hybrid postponement** — using transparent, explicitly defined heuristic scores.
 
@@ -10,12 +10,12 @@ An interactive learning simulator that asks: *how should a fictional consumer-te
 - **Data:** a wholly fictional manufacturer and fully synthetic inputs and results.
 
 ## Coursework question → options considered → what this demo explores
-- **Coursework question (paraphrased):** how should a global TV manufacturer improve its production and delivery supply-chain capability while shifting toward smart products and services in a changing market? (Collaborative SRH Hamburg coursework, Semester 1, Supply Chain Planning.)
+- **Coursework question (paraphrased):** how should a global TV manufacturer improve its production and delivery supply-chain capability while shifting toward smart products and services in a changing market? (Collaborative SRH Hamburg coursework, Semester 1, Supply Chain Planning, 2023–2024.)
 - **Routes proposed in the coursework:** supplier investment / backward integration; vertical integration and ecosystem building; a “dual+” direction (intelligence + Internet, products + services); push–pull planning. These were student proposals for discussion — not implemented, verified or measured company outcomes.
-- **What this demo explores:** the push–pull planning theme only, as an independent heuristic simulator of push, pull and hybrid postponement for a fictional manufacturer with synthetic inputs. It is not the original case solution.
+- **What this demo explores:** the push–pull planning theme only, as an independent heuristic simulator of push, pull and hybrid postponement for a fictional manufacturer with synthetic inputs, built in 2026. It is not the original case solution.
 
 ## Source and theme note
-Informed only by general SRH Hamburg coursework themes: aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild made with Lovable and AI assistance. It contains no case-study text, company names, case dataset, original numerical results, slide visuals, paid material, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
+Informed only by general SRH Hamburg coursework themes (2023–2024): aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild by Harsh Patil, made with Lovable and AI assistance. It contains no case-study text, company names, case dataset, original numerical results, slide visuals, paid material, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
 
 ## Synthetic-data notice
 Every input, preset and result is synthetic. Scores are unitless 0–100 values meant for comparison within the app only.
@@ -57,7 +57,7 @@ bun run test     # calculation tests in src/test/model.test.ts
 - Presets were chosen to illustrate each archetype; they are not evidence about any real business.
 
 ## Attribution
-Built in 2026 by Harsh Patil as an independent rebuild, with Lovable and AI assistance. Themes informed by SRH Hamburg coursework; the original coursework was a collaborative effort and this project does not claim sole authorship of it.
+The 2026 interactive implementation is an independent rebuild by Harsh Patil, made with AI assistance (Lovable). The original SRH Hamburg coursework (2023–2024) was collaborative work, and this project does not claim sole authorship of it.
 
 ## Licence
 MIT for the code of this rebuild — see [LICENSE](LICENSE).

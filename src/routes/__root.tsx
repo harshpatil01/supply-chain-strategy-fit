@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Supply Chain Strategy Fit Explorer" },
       { name: "description", content: "An interactive learning prototype comparing push, pull and hybrid postponement strategies on synthetic data." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Harsh Patil" },
       { property: "og:title", content: "Supply Chain Strategy Fit Explorer" },
       { property: "og:description", content: "An interactive learning prototype comparing push, pull and hybrid postponement strategies on synthetic data." },
       { property: "og:type", content: "website" },
