@@ -9,7 +9,7 @@ import { SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, type Inputs, t
 
 const TITLE = "Supply Chain Strategy Fit Explorer — interactive learning prototype";
 const DESC =
-  "Collaborative SRH Hamburg coursework (2023–2024), independently rebuilt as an interactive demo in 2026: compare push, pull and hybrid postponement on synthetic data.";
+  "University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026. Fictional, synthetic simulator of only push, pull and hybrid planning heuristics, made with Lovable and AI assistance.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -136,7 +136,7 @@ function Index() {
                 </div>
                 <div className="py-2.5">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">03 · This demo</dt>
-                  <dd className="mt-1">Explores the push–pull theme only, as Harsh Patil&rsquo;s independent 2026 rebuild: a heuristic simulator made with Lovable and AI assistance. Fictional company, <strong>fully synthetic data</strong>; not the original case solution, not professional work.</dd>
+                  <dd className="mt-1">Explores the push–pull theme only, as Harsh Patil&rsquo;s independent 2026 rebuild: a heuristic simulator made with Lovable and AI assistance. The other coursework routes are context, not modelled features. Fictional company, <strong>fully synthetic data</strong>; not the original case solution or a business recommendation.</dd>
                 </div>
               </dl>
             </aside>
