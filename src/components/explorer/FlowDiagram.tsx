@@ -6,6 +6,9 @@ import { STRATEGY_META, type StrategyId } from "@/lib/model";
 const STAGES = ["Supplier", "Components", "Configuration", "Distribution", "Customer"];
 const X = [70, 285, 500, 715, 930];
 const Y = 190;
+const MOBILE_X = 48;
+const MOBILE_ORDER_X = 16;
+const MOBILE_Y = [48, 158, 268, 378, 488];
 /** Index of the stage where stock is held to forecast (decoupling point). */
 export const DECOUPLE: Record<StrategyId, number> = { push: 3, pull: 0, hybrid: 1 };
 
@@ -22,6 +25,7 @@ interface Props {
 }
 
 type Lane = { from: number; to: number; y: number; kind: "forecast" | "order" | "fulfil"; dur: number; count: number };
+type MobileLane = { from: number; to: number; x: number; kind: "forecast" | "order" | "fulfil"; dur: number; count: number };
 
 function lanes(d: number): Lane[] {
   const out: Lane[] = [];
@@ -31,9 +35,19 @@ function lanes(d: number): Lane[] {
   return out;
 }
 
+function mobileLanes(d: number): MobileLane[] {
+  const out: MobileLane[] = [];
+  if (d > 0) out.push({ from: MOBILE_Y[0]!, to: MOBILE_Y[d]!, x: MOBILE_X, kind: "forecast", dur: 2 + d, count: 2 });
+  out.push({ from: MOBILE_Y[4]!, to: MOBILE_Y[d]!, x: MOBILE_ORDER_X, kind: "order", dur: 1.4 + (4 - d) * 0.7, count: 2 });
+  out.push({ from: MOBILE_Y[d]!, to: MOBILE_Y[4]!, x: MOBILE_X, kind: "fulfil", dur: 1.4 + (4 - d) * 0.7, count: 2 });
+  return out;
+}
+
 export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
   const d = DECOUPLE[strategy];
   const xd = X[d]!;
+  const mobileYd = MOBILE_Y[d]!;
+  const routeLabel = `Illustrative route diagram for ${STRATEGY_META[strategy].name}: stock is held at ${STAGES[d]}. ${CAPTION[strategy]}`;
   return (
     <figure className="border-y-2 rule-strong py-5" aria-labelledby="route-cap">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -49,12 +63,12 @@ export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
         </button>
       </div>
 
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-3 hidden sm:block">
         <svg
           viewBox="0 55 1000 270"
-          className="block w-full min-w-[680px]"
+          className="block w-full"
           role="img"
-          aria-label={`Illustrative route diagram for ${STRATEGY_META[strategy].name}: stock is held at ${STAGES[d]}. ${CAPTION[strategy]}`}
+          aria-label={routeLabel}
         >
           {/* zone bands */}
           {d > 0 && (
@@ -113,7 +127,55 @@ export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
         </svg>
       </div>
 
-      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground md:hidden">← Swipe the figure sideways to see the full route →</p>
+      {/* Compact phone route: the same five stages and flows, stacked without sideways scrolling. */}
+      <svg
+        viewBox="0 0 340 550"
+        className="mt-4 block h-auto w-full sm:hidden"
+        role="img"
+        aria-label={`${routeLabel} All five stages are shown vertically.`}
+      >
+        {d > 0 && (
+          <text x={330} y={20} textAnchor="end" className="fill-foreground font-mono" fontSize={11} letterSpacing={1}>FORECAST-DRIVEN · PUSH</text>
+        )}
+        {d < 4 && (
+          <text x={330} y={532} textAnchor="end" className="fill-accent font-mono" fontSize={11} letterSpacing={1}>ORDER-DRIVEN · PULL</text>
+        )}
+        <text x={MOBILE_ORDER_X} y={532} className="fill-muted-foreground font-mono" fontSize={10}>↑ ORDER SIGNAL</text>
+
+        {d > 0 && <line x1={MOBILE_X} x2={MOBILE_X} y1={MOBILE_Y[0]} y2={mobileYd} className="stroke-foreground" strokeWidth={2} />}
+        <line x1={MOBILE_X} x2={MOBILE_X} y1={mobileYd} y2={MOBILE_Y[4]} className="stroke-accent" strokeWidth={3} />
+        <line x1={MOBILE_ORDER_X} x2={MOBILE_ORDER_X} y1={mobileYd} y2={MOBILE_Y[4]} className="stroke-muted-foreground" strokeWidth={1} strokeDasharray="4 6" />
+
+        {STAGES.map((s, i) => (
+          <g key={s}>
+            {i !== d && <circle cx={MOBILE_X} cy={MOBILE_Y[i]} r={9} className="fill-background stroke-foreground" strokeWidth={2} />}
+            <text x={82} y={MOBILE_Y[i]! - 17} className="fill-muted-foreground font-mono" fontSize={10}>{String(i + 1).padStart(2, "0")}</text>
+            <text x={82} y={MOBILE_Y[i]! + 6} className="fill-foreground font-display" fontSize={19}>{s}</text>
+          </g>
+        ))}
+        <g transform={`translate(${MOBILE_X} ${mobileYd})`}>
+          <rect x={-11} y={-11} width={22} height={22} transform="rotate(45)" className="fill-accent" />
+        </g>
+        <text x={82} y={mobileYd + 30} className="fill-foreground" fontSize={13} fontStyle="italic" fontFamily="Fraunces, Georgia, serif">Decoupling point — stock held here</text>
+
+        {mobileLanes(d).map((l, li) =>
+          Array.from({ length: l.count }, (_, k) => {
+            const style: CSSProperties = playing
+              ? ({ "--from": `${l.from}px`, "--to": `${l.to}px`, animation: `travel-y ${l.dur}s linear ${(k * l.dur) / l.count}s infinite both` } as CSSProperties)
+              : { transform: `translateY(${l.from + ((l.to - l.from) * (k + 1)) / (l.count + 1)}px)` };
+            return (
+              <g key={`mobile-${strategy}-${li}-${k}`} style={style}>
+                {l.kind === "order" ? (
+                  <rect x={l.x - 6} y={-4} width={12} height={8} className="fill-background stroke-foreground" strokeWidth={2} />
+                ) : (
+                  <circle cx={l.x} cy={0} r={5} className={l.kind === "forecast" ? "fill-foreground" : "fill-accent"} />
+                )}
+              </g>
+            );
+          }),
+        )}
+      </svg>
+
       <figcaption id="route-cap" className="mt-4 grid gap-3 text-sm md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
         <span className="max-w-2xl">{CAPTION[strategy]}</span>
         <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

@@ -23,10 +23,11 @@ Every input, preset and result is synthetic. Scores are unitless 0–100 values 
 ## Features
 Visual direction: an editorial “Supply Chain Strategy Studio” decision workbench — warm ivory paper, deep ink typography, a restrained safety-orange accent, numbered § section markers and thin rule lines instead of dashboard cards.
 
-- Opening spread with the decision question, a compact coursework/rebuild disclosure and one large annotated route illustration (Fig. 1: supplier → components → configuration → distribution → customer).
+- Opening spread with the decision question, a compact coursework/rebuild disclosure and one large annotated route illustration (Fig. 1: supplier → components → configuration → distribution → customer). On phones, the same five stages become a vertical route with no sideways swipe.
 - Route-selection rail for push, pull and hybrid postponement with a fit index each; choosing a route moves the decoupling point and reroutes the material and order markers. Motion is illustrative, never a live feed.
 - “Decision parameters” instrument panel: three presets (stable demand, volatile demand, high-variety mix) and five editable synthetic gauges, with a plain-language “why this fits” annotation.
 - Strategy profile: one 0–100 scale per metric (cost pressure, inventory exposure, responsiveness, complexity) with a marker per route.
+- Method formulas keep a semantic table on wider screens and switch to labelled metric groups on phones; the fit equation wraps by term.
 - Pause/play control; `prefers-reduced-motion` starts paused with static markers. Keyboard-accessible controls (arrow keys on the route rail), visible focus, phone-friendly layout.
 
 ## Formulas

@@ -39,6 +39,26 @@ const SKILLS = [
   "Interactive data communication",
 ];
 
+const METHOD_ORDER: StrategyId[] = ["push", "pull", "hybrid"];
+const METHOD_ROWS: { metric: string; values: Record<StrategyId, string> }[] = [
+  {
+    metric: "Cost pressure ↓",
+    values: { push: "25+35(1−P)+25V", pull: "35+30L+15V", hybrid: "40+20(1−C)+15V(1−C)+10L" },
+  },
+  {
+    metric: "Inventory exposure ↓",
+    values: { push: "30+40(1−P)+20V+10L", pull: "15+10L", hybrid: "20+25(1−C)+15(1−P)" },
+  },
+  {
+    metric: "Responsiveness ↑",
+    values: { push: "90−35(1−P)−20V", pull: "70−40L−10V", hybrid: "55+25C−20L" },
+  },
+  {
+    metric: "Complexity ↓",
+    values: { push: "30+25V+10L", pull: "35+25L+15V", hybrid: "45+20(1−C)+10V" },
+  },
+];
+
 function Marker({ n, children }: { n: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline gap-4 border-t-2 rule-strong pt-3">
@@ -197,26 +217,55 @@ function Index() {
             C commonality, T tolerance). Each score is a hand-written linear heuristic clamped to 0–100. Coefficients are
             illustrative assumptions chosen to express textbook directions of effect — they are not fitted to any data.
           </p>
-          <div className="mt-6 overflow-x-auto border-y-2 rule-strong">
-            <table className="w-full min-w-[640px] text-left text-sm">
+          <div className="mt-6 border-y-2 rule-strong md:hidden">
+            <h3 className="sr-only">Heuristic formulas per strategy</h3>
+            <dl>
+              {METHOD_ROWS.map((row) => (
+                <div key={row.metric} className="border-b py-4 last:border-b-0">
+                  <dt className="font-medium">{row.metric}</dt>
+                  <dd className="mt-3 space-y-2">
+                    {METHOD_ORDER.map((id) => (
+                      <div key={id} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3">
+                        <span className={`font-mono text-[11px] uppercase tracking-wider ${STRATEGY_CLASS[id].text}`}>{STRATEGY_META[id].short}</span>
+                        <span className="min-w-0 break-words font-mono text-xs leading-relaxed">{row.values[id]}</span>
+                      </div>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="mt-6 hidden border-y-2 rule-strong md:block">
+            <table className="w-full text-left text-sm">
               <caption className="sr-only">Heuristic formulas per strategy</caption>
               <thead className="border-b bg-secondary/60 font-mono text-xs uppercase tracking-wider">
                 <tr><th className="p-3">Score</th><th className="p-3">Push</th><th className="p-3">Pull</th><th className="p-3">Hybrid</th></tr>
               </thead>
               <tbody className="font-mono text-xs">
-                <tr className="border-b"><th className="p-3 font-sans font-medium">Cost pressure ↓</th><td className="p-3">25+35(1−P)+25V</td><td className="p-3">35+30L+15V</td><td className="p-3">40+20(1−C)+15V(1−C)+10L</td></tr>
-                <tr className="border-b"><th className="p-3 font-sans font-medium">Inventory exposure ↓</th><td className="p-3">30+40(1−P)+20V+10L</td><td className="p-3">15+10L</td><td className="p-3">20+25(1−C)+15(1−P)</td></tr>
-                <tr className="border-b"><th className="p-3 font-sans font-medium">Responsiveness ↑</th><td className="p-3">90−35(1−P)−20V</td><td className="p-3">70−40L−10V</td><td className="p-3">55+25C−20L</td></tr>
-                <tr><th className="p-3 font-sans font-medium">Complexity ↓</th><td className="p-3">30+25V+10L</td><td className="p-3">35+25L+15V</td><td className="p-3">45+20(1−C)+10V</td></tr>
+                {METHOD_ROWS.map((row) => (
+                  <tr key={row.metric} className="border-b last:border-b-0">
+                    <th className="p-3 font-sans font-medium">{row.metric}</th>
+                    {METHOD_ORDER.map((id) => <td key={id} className="p-3">{row.values[id]}</td>)}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
           <div className="mt-8 border-l-4 border-accent pl-5">
             <h3 className="font-medium">Fit index</h3>
-            <p className="mt-2 font-mono text-xs sm:text-sm">
-              fit = [0.30·(100−cost) + 0.25·(100−inventory) + w<sub>R</sub>·responsiveness + 0.15·(100−complexity)] ÷ Σw,
-              where w<sub>R</sub> = 0.15 + 0.30·(1−T)
-            </p>
+            <div className="mt-2 font-mono text-xs leading-relaxed sm:text-sm">
+              <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span>fit =</span><span>[</span>
+                <span className="whitespace-nowrap">0.30·(100−cost) +</span>
+                <span className="whitespace-nowrap">0.25·(100−inventory) +</span>
+                <span className="whitespace-nowrap">w<sub>R</sub>·responsiveness +</span>
+                <span className="whitespace-nowrap">0.15·(100−complexity)</span>
+                <span>] ÷ Σw</span>
+              </p>
+              <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span>where</span><span className="whitespace-nowrap">w<sub>R</sub> = 0.15 + 0.30·(1−T)</span>
+              </p>
+            </div>
             <p className="mt-2 text-sm text-muted-foreground">Responsiveness counts for more when customers tolerate less waiting.</p>
           </div>
 
