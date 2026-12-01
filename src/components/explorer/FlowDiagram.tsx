@@ -1,12 +1,13 @@
+import type { CSSProperties } from "react";
 import { Pause, Play } from "lucide-react";
 import { STRATEGY_META, type StrategyId } from "@/lib/model";
-import { cn } from "@/lib/utils";
-import { STRATEGY_CLASS } from "./strategy-style";
 
-const STAGES = ["Supplier", "Components", "Assembly / configuration", "Distribution", "Customer"];
-
+/** Large annotated route illustration: supplier → customer, with the decoupling point moving per strategy. */
+const STAGES = ["Supplier", "Components", "Configuration", "Distribution", "Customer"];
+const X = [70, 285, 500, 715, 930];
+const Y = 190;
 /** Index of the stage where stock is held to forecast (decoupling point). */
-const DECOUPLE: Record<StrategyId, number> = { push: 3, pull: 0, hybrid: 1 };
+export const DECOUPLE: Record<StrategyId, number> = { push: 3, pull: 0, hybrid: 1 };
 
 const CAPTION: Record<StrategyId, string> = {
   push: "A forecast drives production forward; finished goods wait in distribution until a customer buys.",
@@ -16,105 +17,112 @@ const CAPTION: Record<StrategyId, string> = {
 
 interface Props {
   strategy: StrategyId;
-  onStrategy: (s: StrategyId) => void;
   playing: boolean;
   onTogglePlay: () => void;
 }
 
-export function FlowDiagram({ strategy, onStrategy, playing, onTogglePlay }: Props) {
+type Lane = { from: number; to: number; y: number; kind: "forecast" | "order" | "fulfil"; dur: number; count: number };
+
+function lanes(d: number): Lane[] {
+  const out: Lane[] = [];
+  if (d > 0) out.push({ from: X[0]!, to: X[d]!, y: Y, kind: "forecast", dur: 2 + d, count: 3 });
+  out.push({ from: X[4]!, to: X[d]!, y: Y + 46, kind: "order", dur: 1.4 + (4 - d) * 0.7, count: 2 });
+  out.push({ from: X[d]!, to: X[4]!, y: Y, kind: "fulfil", dur: 1.4 + (4 - d) * 0.7, count: 2 });
+  return out;
+}
+
+export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
   const d = DECOUPLE[strategy];
-  const c = STRATEGY_CLASS[strategy];
-  // Forecast-driven segment: stages 0..d. Order-driven segment: d..4.
-  const forecastPct = (d / 4) * 100;
+  const xd = X[d]!;
   return (
-    <div className="rounded-xl border bg-card p-5 sm:p-6">
-      <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
-        <div role="radiogroup" aria-label="Strategy shown in the flow" className="flex flex-wrap gap-2">
-          {(Object.keys(STRATEGY_META) as StrategyId[]).map((s) => (
-            <button
-              key={s}
-              type="button"
-              role="radio"
-              aria-checked={strategy === s}
-              onClick={() => onStrategy(s)}
-              className={cn(
-                "rounded-full border px-3 py-1 text-sm transition-colors",
-                strategy === s ? cn(STRATEGY_CLASS[s].bg, "border-transparent text-primary-foreground") : "hover:bg-secondary",
-              )}
-            >
-              {STRATEGY_META[s].name}
-            </button>
-          ))}
-        </div>
+    <figure className="border-y-2 rule-strong py-5" aria-labelledby="route-cap">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <p className="marker-num">Fig. 1 — Route: {STRATEGY_META[strategy].name}</p>
         <button
           type="button"
           onClick={onTogglePlay}
           aria-pressed={!playing}
-          className="inline-flex items-center gap-1.5 justify-self-start rounded-md border px-3 py-1 text-sm hover:bg-secondary"
+          className="inline-flex items-center gap-1.5 border-b border-foreground pb-0.5 font-mono text-xs uppercase tracking-wider hover:text-accent"
         >
           {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
           {playing ? "Pause motion" : "Play motion"}
         </button>
       </div>
 
-      <div className="mt-8 overflow-x-auto pb-2">
-        <div className="relative min-w-[560px] px-6">
-          {/* track */}
-          <div className="absolute left-[10%] right-[10%] top-6 h-px bg-border" aria-hidden />
-          <div
-            className={cn("absolute top-[22px] h-[5px] rounded-full opacity-25", c.bg)}
-            style={{ left: "10%", width: `${forecastPct * 0.8}%` }}
-            aria-hidden
-          />
-          {/* moving cues */}
-          <div className="absolute left-[10%] right-[10%] top-6" aria-hidden>
-            {[0, 1, 2].map((k) => (
-              <span
-                key={`f${strategy}${k}`}
-                className={cn("absolute -top-[5px] size-2.5 rounded-full", c.bg)}
-                style={{
-                  animation: `flow-forward 4s linear ${k * 1.33}s infinite`,
-                  animationPlayState: playing ? "running" : "paused",
-                }}
-              />
-            ))}
-            {[0, 1].map((k) => (
-              <span
-                key={`b${strategy}${k}`}
-                className="absolute -top-[4px] h-2 w-4 rounded-sm border-2 border-foreground/60 bg-card"
-                style={{
-                  animation: `flow-back ${strategy === "push" ? 6 : 3}s linear ${k * 1.5}s infinite`,
-                  animationPlayState: playing ? "running" : "paused",
-                  clipPath: strategy === "push" ? "inset(0 0 0 0)" : undefined,
-                }}
-              />
-            ))}
-          </div>
-          <ol className="relative grid grid-cols-5">
-            {STAGES.map((s, idx) => (
-              <li key={s} className="flex flex-col items-center text-center">
-                <span
-                  className={cn(
-                    "grid size-12 place-items-center rounded-full border-2 bg-card font-mono text-xs",
-                    idx === d ? cn(c.border, c.text) : "border-border",
+      <div className="mt-3 overflow-x-auto">
+        <svg
+          viewBox="0 55 1000 270"
+          className="block w-full min-w-[680px]"
+          role="img"
+          aria-label={`Illustrative route diagram for ${STRATEGY_META[strategy].name}: stock is held at ${STAGES[d]}. ${CAPTION[strategy]}`}
+        >
+          {/* zone bands */}
+          {d > 0 && (
+            <g>
+              <line x1={X[0]} x2={xd} y1={92} y2={92} className="stroke-foreground" strokeWidth={1} />
+              <text x={X[0]} y={82} className="fill-foreground font-mono" fontSize={13} letterSpacing={2}>FORECAST-DRIVEN · PUSH</text>
+            </g>
+          )}
+          {d < 4 && (
+            <g>
+              <line x1={xd} x2={X[4]} y1={92} y2={92} className="stroke-accent" strokeWidth={3} />
+              <text x={X[4]} y={82} textAnchor="end" className="fill-accent font-mono" fontSize={13} letterSpacing={2}>ORDER-DRIVEN · PULL</text>
+            </g>
+          )}
+
+          {/* main route + order return lane */}
+          <line x1={X[0]} x2={X[4]} y1={Y} y2={Y} className="stroke-foreground" strokeWidth={2} />
+          <line x1={xd} x2={X[4]} y1={Y + 46} y2={Y + 46} className="stroke-muted-foreground" strokeWidth={1} strokeDasharray="4 6" />
+          <text x={X[4]} y={Y + 72} textAnchor="end" className="fill-muted-foreground font-mono" fontSize={12}>← order signal travels upstream to the decoupling point</text>
+
+          {/* decoupling marker */}
+          <g transform={`translate(${xd} 0)`}>
+            <line x1={0} x2={0} y1={100} y2={Y - 30} className="stroke-accent" strokeWidth={1.5} />
+            <rect x={-15} y={Y - 15} width={30} height={30} transform={`rotate(45 0 ${Y})`} className="fill-accent" />
+            <text x={d === 4 ? -10 : 10} y={122} textAnchor={d === 4 ? "end" : "start"} className="fill-foreground" fontSize={15} fontStyle="italic" fontFamily="Fraunces, Georgia, serif">
+              Decoupling point — stock held here
+            </text>
+          </g>
+
+          {/* nodes */}
+          {STAGES.map((s, i) => (
+            <g key={s}>
+              {i !== d && <circle cx={X[i]} cy={Y} r={11} className="fill-background stroke-foreground" strokeWidth={2} />}
+              <text x={X[i]} y={Y - 34} textAnchor="middle" className="fill-muted-foreground font-mono" fontSize={12}>{String(i + 1).padStart(2, "0")}</text>
+              <text x={X[i]} y={Y + 110} textAnchor="middle" className="fill-foreground font-display" fontSize={20}>{s}</text>
+            </g>
+          ))}
+
+          {/* markers */}
+          {lanes(d).map((l, li) =>
+            Array.from({ length: l.count }, (_, k) => {
+              const style: CSSProperties = playing
+                ? ({ "--from": `${l.from}px`, "--to": `${l.to}px`, animation: `travel ${l.dur}s linear ${(k * l.dur) / l.count}s infinite both` } as CSSProperties)
+                : { transform: `translateX(${l.from + ((l.to - l.from) * (k + 1)) / (l.count + 1)}px)` };
+              return (
+                <g key={`${strategy}-${li}-${k}`} style={style}>
+                  {l.kind === "order" ? (
+                    <rect x={-8} y={l.y - 5} width={16} height={10} className="fill-background stroke-foreground" strokeWidth={2} />
+                  ) : (
+                    <circle cx={0} cy={l.y} r={6} className={l.kind === "forecast" ? "fill-foreground" : "fill-accent"} />
                   )}
-                >
-                  {idx === d ? "◆" : idx + 1}
-                </span>
-                <span className="mt-2 text-xs font-medium sm:text-sm">{s}</span>
-                {idx === d && <span className={cn("mt-1 text-[11px]", c.text)}>Stock held here</span>}
-              </li>
-            ))}
-          </ol>
-        </div>
+                </g>
+              );
+            }),
+          )}
+        </svg>
       </div>
-      <p className="mt-4 text-sm text-muted-foreground">{CAPTION[strategy]}</p>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
-        <li className="flex items-center gap-1.5"><span className={cn("size-2.5 rounded-full", c.bg)} aria-hidden /> Material flow</li>
-        <li className="flex items-center gap-1.5"><span className="h-2 w-4 rounded-sm border-2 border-foreground/60" aria-hidden /> Demand signal (order / sales data)</li>
-        <li className="flex items-center gap-1.5"><span className={cn("h-[5px] w-4 rounded-full opacity-25", c.bg)} aria-hidden /> Forecast-driven stages</li>
-      </ul>
-      <p className="mt-3 text-[11px] text-muted-foreground">Illustrative schematic only — not a live or real-time feed.</p>
-    </div>
+
+      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground md:hidden">← Swipe the figure sideways to see the full route →</p>
+      <figcaption id="route-cap" className="mt-4 grid gap-3 text-sm md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
+        <span className="max-w-2xl">{CAPTION[strategy]}</span>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-foreground" aria-hidden /> Material to forecast</li>
+          <li className="flex items-center gap-1.5"><span className="h-2 w-4 border-2 border-foreground" aria-hidden /> Customer order</li>
+          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-accent" aria-hidden /> Material to order</li>
+        </ul>
+      </figcaption>
+      <p className="mt-2 font-mono text-[11px] text-muted-foreground">Illustrative schematic only — motion responds to your route choice; it is not a live or real-time feed.</p>
+    </figure>
   );
 }

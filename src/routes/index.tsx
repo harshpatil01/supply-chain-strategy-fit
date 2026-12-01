@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, BookOpen } from "lucide-react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Controls } from "@/components/explorer/Controls";
 import { FlowDiagram } from "@/components/explorer/FlowDiagram";
-import { MetricBars, StrategyCards } from "@/components/explorer/Comparison";
+import { StrategyProfile } from "@/components/explorer/Comparison";
+import { RouteRail } from "@/components/explorer/RouteRail";
 import { STRATEGY_CLASS } from "@/components/explorer/strategy-style";
 import { SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, type Inputs, type StrategyId } from "@/lib/model";
-import { cn } from "@/lib/utils";
 
 const TITLE = "Supply Chain Strategy Fit Explorer — interactive learning prototype";
 const DESC =
@@ -26,12 +25,28 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const OPTIONS = [
+  "Supplier investment / backward integration",
+  "Vertical integration and ecosystem building",
+  "A “dual+” direction: intelligence + Internet, products + services",
+  "Push–pull planning",
+];
+
 const SKILLS = [
   "Corporate ↔ supply-chain strategy alignment",
   "Push / pull & postponement trade-offs",
   "Transparent scenario modelling",
   "Interactive data communication",
 ];
+
+function Marker({ n, children }: { n: string; children: ReactNode }) {
+  return (
+    <div className="flex items-baseline gap-4 border-t-2 rule-strong pt-3">
+      <span className="marker-num">§ {n}</span>
+      <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{children}</span>
+    </div>
+  );
+}
 
 function Index() {
   const first = SCENARIOS[0]!;
@@ -51,10 +66,10 @@ function Index() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <span className="min-w-0 truncate font-display text-base">Supply Chain Strategy Fit Explorer</span>
-          <nav aria-label="Sections" className="hidden gap-5 text-sm text-muted-foreground sm:flex">
+      <header className="mx-auto max-w-6xl px-5">
+        <div className="flex items-center justify-between gap-4 border-b py-3">
+          <span className="min-w-0 truncate font-mono text-[11px] uppercase tracking-[0.2em]">Supply Chain Strategy Studio <span className="text-muted-foreground">/ No. 2026</span></span>
+          <nav aria-label="Sections" className="hidden gap-5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:flex">
             <a href="#explore" className="hover:text-foreground">Explorer</a>
             <a href="#method" className="hover:text-foreground">Method</a>
             <a href="#limitations" className="hover:text-foreground">Limitations</a>
@@ -64,89 +79,66 @@ function Index() {
       </header>
 
       <main>
-        {/* Overview */}
-        <section className="mx-auto max-w-6xl px-5 pb-12 pt-10 sm:pt-14">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <div className="animate-rise">
-              <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                University Project (SRH Hamburg) · Independent 2026 rebuild
+        {/* Opening spread */}
+        <section className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:pt-14">
+          <p className="marker-num">University Project (SRH Hamburg) · Independent 2026 rebuild</p>
+          <h1 className="mt-2 font-display text-lg font-medium sm:text-xl">Supply Chain Strategy Fit Explorer</h1>
+          <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <div className="animate-rise min-w-0">
+              <p className="font-display text-[2.6rem] font-light leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+                How should a global TV maker redesign its supply chain as products and{" "}
+                <em className="text-accent">services converge?</em>
               </p>
-              <h1 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">Supply Chain Strategy Fit Explorer</h1>
-              <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-                How should a fictional consumer-technology manufacturer balance <em>cost</em>, <em>responsiveness</em>,{" "}
-                <em>inventory exposure</em> and <em>operating complexity</em> as demand, product variety and supplier lead
-                times change?
+              <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+                A decision workbench for a fictional consumer-technology manufacturer: balance <em>cost</em>, <em>responsiveness</em>,{" "}
+                <em>inventory exposure</em> and <em>operating complexity</em> as demand, product variety and supplier lead times change.
               </p>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Skills demonstrated">
-                {SKILLS.map((s) => (
-                  <li key={s} className="rounded-full border bg-card px-3 py-1 text-xs">{s}</li>
-                ))}
-              </ul>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#explore" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-                  <ArrowDown className="size-4" aria-hidden /> Try a scenario
-                </a>
-                <a href="#method" className="inline-flex items-center gap-2 rounded-md border bg-card px-4 py-2.5 text-sm font-medium hover:bg-secondary">
-                  <BookOpen className="size-4" aria-hidden /> How the model works
-                </a>
+              <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-wider">
+                <a href="#explore" className="border-b-2 border-accent pb-1 hover:text-accent">→ Try a scenario</a>
+                <a href="#method" className="border-b-2 border-foreground pb-1 hover:text-accent">→ How the model works</a>
               </div>
             </div>
 
-            <aside className="animate-rise rounded-xl border-l-4 border-accent bg-card p-5 [animation-delay:120ms]" aria-labelledby="read30">
-              <h2 id="read30" className="font-mono text-xs uppercase tracking-widest text-accent">Read this in 30 seconds</h2>
-              <ul className="mt-3 space-y-2.5 text-sm">
-                <li><strong>What:</strong> a decision-support <em>learning simulator</em> comparing three planning archetypes — push, pull and hybrid postponement.</li>
-                <li><strong>Shows:</strong> strategy alignment thinking, transparent heuristic scoring, and clear trade-off communication.</li>
-                <li><strong>Context:</strong> informed by general SRH Hamburg coursework themes. The original coursework analysis was collaborative; this rebuild is independent, made with Lovable and AI assistance.</li>
-                <li><strong>Data:</strong> a wholly fictional manufacturer and fully synthetic inputs and results. Not professional supply-chain work, not a business deployment.</li>
-              </ul>
+            <aside aria-labelledby="read30" className="animate-rise min-w-0 border-t-2 rule-strong pt-3 text-sm [animation-delay:120ms]">
+              <h2 id="read30" className="marker-num">Read this in 30 seconds</h2>
+              <dl className="mt-3 divide-y">
+                <div className="py-2.5">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">01 · Coursework question</dt>
+                  <dd className="mt-1">How a global TV manufacturer could improve production and delivery capability while shifting toward smart products and services. Collaborative SRH Hamburg Supply Chain Planning coursework (Semester 1), paraphrased.</dd>
+                </div>
+                <div className="py-2.5">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">02 · Routes proposed (student proposals)</dt>
+                  <dd className="mt-1">
+                    <ul className="space-y-0.5">{OPTIONS.map((o) => <li key={o}>— {o}</li>)}</ul>
+                  </dd>
+                </div>
+                <div className="py-2.5">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">03 · This demo</dt>
+                  <dd className="mt-1">Explores the push–pull theme only, as an independent heuristic simulator made with Lovable and AI assistance. Fictional company, <strong>fully synthetic data</strong>; not the original case solution, not professional work.</dd>
+                </div>
+              </dl>
             </aside>
           </div>
 
-          <section aria-labelledby="glance" className="mt-10 rounded-xl border bg-card p-5">
-            <h2 id="glance" className="font-display text-xl">Coursework question → options considered → what this demo explores</h2>
-            <div className="mt-4 grid gap-5 text-sm md:grid-cols-3">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">01 · Coursework question</p>
-                <p className="mt-2">In substance: how should a global TV manufacturer improve its production and delivery supply-chain capability while shifting toward smart products and services in a changing market?</p>
-                <p className="mt-2 text-xs text-muted-foreground">Collaborative SRH Hamburg Supply Chain Planning coursework (Semester 1). Paraphrased; no case text reproduced.</p>
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">02 · Routes proposed in the coursework</p>
-                <ul className="mt-2 list-disc space-y-1 pl-5">
-                  <li>Supplier investment / backward integration</li>
-                  <li>Vertical integration and ecosystem building</li>
-                  <li>A “dual+” direction: intelligence + Internet, products + services</li>
-                  <li>Push–pull planning</li>
-                </ul>
-                <p className="mt-2 text-xs text-muted-foreground">Student proposals for discussion — not implemented, verified or measured company outcomes.</p>
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">03 · What this 2026 demo lets you explore</p>
-                <p className="mt-2">One of those themes — push, pull and hybrid postponement planning — as an independent heuristic simulator for a <strong>fictional</strong> manufacturer with <strong>synthetic</strong> inputs.</p>
-                <p className="mt-2 text-xs text-muted-foreground">Independent rebuild with Lovable and AI assistance. Not the original case solution; no case data, results or slide visuals.</p>
-              </div>
-            </div>
-          </section>
-
-          <div className="mt-10 rounded-xl border bg-secondary/60 p-5">
-            <h2 className="font-display text-xl">How to explore</h2>
-            <ol className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
-              <li><span className="font-mono text-accent">01</span> Pick <em>Stable</em>, <em>Volatile</em> or <em>High-variety</em> to load a preset.</li>
-              <li><span className="font-mono text-accent">02</span> Move a slider and watch the four scores and the fit index re-rank live.</li>
-              <li><span className="font-mono text-accent">03</span> Read “Why this fits” and switch the flow diagram to see where stock sits.</li>
-            </ol>
+          <div className="mt-12">
+            <FlowDiagram strategy={shown} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
           </div>
         </section>
 
         {/* Explorer */}
-        <section id="explore" className="scroll-mt-4 border-y bg-muted/40">
-          <div className="mx-auto max-w-6xl px-5 py-12">
-            <h2 className="font-display text-3xl">Try a scenario</h2>
+        <section id="explore" className="scroll-mt-4">
+          <div className="mx-auto max-w-6xl px-5 pb-14">
+            <Marker n="01">Choose a route</Marker>
+            <h2 className="mt-4 font-display text-4xl font-light sm:text-5xl">Try a scenario</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Every number on this page is synthetic and comes from the simple formulas listed under “How the model works”.
+              Select a route to reroute the markers in Fig. 1 (arrow keys work too). It defaults to the current best fit. Every number on this page is synthetic and comes from the formulas under “How the model works”.
             </p>
-            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+            <div className="mt-6" aria-live="polite">
+              <RouteRail results={results} bestId={best.id} selected={shown} onSelect={setFlowStrategy} />
+            </div>
+
+            <div className="mt-14"><Marker n="02">Decision parameters</Marker></div>
+            <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
               <Controls
                 inputs={inputs}
                 scenarioId={scenarioId}
@@ -162,42 +154,50 @@ function Index() {
                   }
                 }}
               />
-              <div className="min-w-0 space-y-6">
-                <div aria-live="polite">
-                  <StrategyCards results={results} bestId={best.id} />
-                </div>
-                <div className={cn("rounded-xl border-l-4 bg-card p-5", STRATEGY_CLASS[best.id].border)}>
-                  <h3 className="font-display text-lg">Why {STRATEGY_META[best.id].name} currently fits best</h3>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-                    {reasons.map((r) => <li key={r}>{r}</li>)}
-                  </ul>
-                  <p className="mt-3 text-xs text-muted-foreground">
-                    “Fit” is a heuristic index for learning, not a recommendation. Close scores mean the trade-off is genuinely balanced.
-                  </p>
+              <div className="min-w-0">
+                <p className="marker-num">Annotation</p>
+                <h3 className="mt-2 font-display text-3xl font-light leading-tight">
+                  Why <span className={STRATEGY_CLASS[best.id].text}>{STRATEGY_META[best.id].name}</span> currently fits best
+                </h3>
+                <ol className="mt-5 space-y-3">
+                  {reasons.map((r, i) => (
+                    <li key={r} className="grid grid-cols-[2rem_minmax(0,1fr)] border-t pt-3 text-base">
+                      <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-5 border-l-2 border-accent pl-3 text-xs text-muted-foreground">
+                  “Fit” is a heuristic index for learning, not a recommendation. Close scores mean the trade-off is genuinely balanced.
+                </p>
+                <div className="mt-8 border-t pt-4">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">How to explore</p>
+                  <ol className="mt-2 space-y-1 text-sm">
+                    <li><span className="font-mono text-accent">a.</span> Pick <em>Stable</em>, <em>Volatile</em> or <em>High-variety</em> to load a preset.</li>
+                    <li><span className="font-mono text-accent">b.</span> Move a gauge and watch the four scores and the fit index re-rank live.</li>
+                    <li><span className="font-mono text-accent">c.</span> Switch routes above to see where stock sits in Fig. 1.</li>
+                  </ol>
                 </div>
               </div>
             </div>
 
-            <h3 className="mt-10 font-display text-2xl">Live comparison</h3>
-            <div className="mt-4"><MetricBars results={results} /></div>
-
-            <h3 className="mt-10 font-display text-2xl">Where the push/pull boundary sits</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Defaults to the current best fit; choose another strategy to compare.</p>
-            <div className="mt-4">
-              <FlowDiagram strategy={shown} onStrategy={setFlowStrategy} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
-            </div>
+            <div className="mt-14"><Marker n="03">Strategy profile</Marker></div>
+            <h3 className="mt-4 font-display text-3xl font-light">Live comparison</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Each scale runs 0–100; the larger marker is the route selected in § 01.</p>
+            <div className="mt-5"><StrategyProfile results={results} selected={shown} /></div>
           </div>
         </section>
 
         {/* Method */}
-        <section id="method" className="mx-auto max-w-6xl scroll-mt-4 px-5 py-14">
-          <h2 className="font-display text-3xl">How the model works</h2>
+        <section id="method" className="mx-auto max-w-6xl scroll-mt-4 px-5 pb-14">
+          <Marker n="04">Method</Marker>
+          <h2 className="mt-4 font-display text-4xl font-light">How the model works</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground">
             Inputs are 0–100 sliders, normalised to 0–1 (P predictability, V variety, L supplier lead-time variability,
             C commonality, T tolerance). Each score is a hand-written linear heuristic clamped to 0–100. Coefficients are
             illustrative assumptions chosen to express textbook directions of effect — they are not fitted to any data.
           </p>
-          <div className="mt-6 overflow-x-auto rounded-xl border bg-card">
+          <div className="mt-6 overflow-x-auto border-y-2 rule-strong">
             <table className="w-full min-w-[640px] text-left text-sm">
               <caption className="sr-only">Heuristic formulas per strategy</caption>
               <thead className="border-b bg-secondary/60 font-mono text-xs uppercase tracking-wider">
@@ -211,7 +211,7 @@ function Index() {
               </tbody>
             </table>
           </div>
-          <div className="mt-6 rounded-xl border bg-card p-5">
+          <div className="mt-8 border-l-4 border-accent pl-5">
             <h3 className="font-medium">Fit index</h3>
             <p className="mt-2 font-mono text-xs sm:text-sm">
               fit = [0.30·(100−cost) + 0.25·(100−inventory) + w<sub>R</sub>·responsiveness + 0.15·(100−complexity)] ÷ Σw,
@@ -220,7 +220,9 @@ function Index() {
             <p className="mt-2 text-sm text-muted-foreground">Responsiveness counts for more when customers tolerate less waiting.</p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+
+          <div className="mt-14"><Marker n="05">Assumptions & limitations</Marker></div>
+          <div className="mt-6 grid gap-10 md:grid-cols-2">
             <div id="assumptions">
               <h2 className="font-display text-2xl">Assumptions</h2>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
@@ -243,34 +245,37 @@ function Index() {
         </section>
 
         {/* Coursework */}
-        <section id="coursework" className="scroll-mt-4 border-t bg-muted/40">
-          <div className="mx-auto max-w-6xl px-5 py-14">
-            <h2 className="font-display text-3xl">Coursework theme mapping</h2>
-            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-              General themes from SRH Hamburg supply-chain coursework that informed what this prototype lets you explore. No case
-              text, company names, data, charts, scores or conclusions from any paid case study are reproduced.
-            </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                ["Strategic alignment", "Fit index weights responsiveness against efficiency based on customer tolerance."],
-                ["Smart products & services", "Context only: the coursework’s “dual+” and ecosystem proposals are not modelled here."],
-                ["Push / pull planning", "Three archetypes and the moving stock-holding point in the flow diagram."],
-                ["Supplier flexibility", "Lead-time variability slider and its effect on pull and hybrid."],
-                ["Product variety", "Variety slider raising push inventory and all complexity scores."],
-                ["Network choices", "Where stock sits along supplier → customer; deeper network design is out of scope."],
-              ].map(([t, d]) => (
-                <div key={t} className="rounded-xl border bg-card p-4">
-                  <h3 className="font-medium">{t}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <section id="coursework" className="mx-auto max-w-6xl scroll-mt-4 px-5 pb-16">
+          <Marker n="06">Coursework mapping</Marker>
+          <h2 className="mt-4 font-display text-4xl font-light">Coursework theme mapping</h2>
+          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+            General themes from SRH Hamburg supply-chain coursework that informed what this prototype lets you explore. No case
+            text, company names, data, charts, scores or conclusions from any paid case study are reproduced. The four routes in
+            the opening are student proposals for discussion — not implemented, verified or measured company outcomes.
+          </p>
+          <dl className="mt-6 grid border-t sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Strategic alignment", "Fit index weights responsiveness against efficiency based on customer tolerance."],
+              ["Smart products & services", "Context only: the coursework’s “dual+” and ecosystem proposals are not modelled here."],
+              ["Push / pull planning", "Three archetypes and the moving stock-holding point in the flow diagram."],
+              ["Supplier flexibility", "Lead-time variability slider and its effect on pull and hybrid."],
+              ["Product variety", "Variety slider raising push inventory and all complexity scores."],
+              ["Network choices", "Where stock sits along supplier → customer; deeper network design is out of scope."],
+            ].map(([t, d], i) => (
+              <div key={t} className="border-b py-4 pr-6">
+                <dt className="font-medium"><span className="mr-2 font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>{t}</dt>
+                <dd className="mt-1 text-xs text-muted-foreground">{d}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground" aria-label="Skills demonstrated">
+            {SKILLS.map((s) => <li key={s}>+ {s}</li>)}
+          </ul>
         </section>
       </main>
 
-      <footer className="border-t">
-        <div className="mx-auto max-w-6xl space-y-1 px-5 py-8 text-xs text-muted-foreground">
+      <footer className="mx-auto max-w-6xl px-5">
+        <div className="space-y-1 border-t-2 rule-strong py-8 text-xs text-muted-foreground">
           <p>University Project (SRH Hamburg) — rebuilt as an interactive demo in 2026, independently, with Lovable and AI assistance.</p>
           <p>The original coursework analysis was collaborative. All data is synthetic; the manufacturer is fictional. MIT licence for this rebuild.</p>
         </div>

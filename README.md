@@ -21,11 +21,13 @@ Informed only by general SRH Hamburg coursework themes: aligning corporate and s
 Every input, preset and result is synthetic. Scores are unitless 0–100 values meant for comparison within the app only.
 
 ## Features
-- Three presets (stable demand, volatile demand, high-variety mix) and five editable inputs.
-- Live strategy cards with a fit index and a plain-language “why this fits” explanation.
-- Live comparison of cost pressure, inventory exposure, responsiveness and complexity.
-- Schematic flow (supplier → components → assembly/configuration → distribution → customer) showing where stock is held; motion can be paused and respects `prefers-reduced-motion`.
-- Keyboard-accessible controls, visible focus, phone-friendly layout.
+Visual direction: an editorial “Supply Chain Strategy Studio” decision workbench — warm ivory paper, deep ink typography, a restrained safety-orange accent, numbered § section markers and thin rule lines instead of dashboard cards.
+
+- Opening spread with the decision question, a compact coursework/rebuild disclosure and one large annotated route illustration (Fig. 1: supplier → components → configuration → distribution → customer).
+- Route-selection rail for push, pull and hybrid postponement with a fit index each; choosing a route moves the decoupling point and reroutes the material and order markers. Motion is illustrative, never a live feed.
+- “Decision parameters” instrument panel: three presets (stable demand, volatile demand, high-variety mix) and five editable synthetic gauges, with a plain-language “why this fits” annotation.
+- Strategy profile: one 0–100 scale per metric (cost pressure, inventory exposure, responsiveness, complexity) with a marker per route.
+- Pause/play control; `prefers-reduced-motion` starts paused with static markers. Keyboard-accessible controls (arrow keys on the route rail), visible focus, phone-friendly layout.
 
 ## Formulas
 Inputs normalised to 0–1: P predictability, V variety, L supplier lead-time variability, C commonality, T customer lead-time tolerance. Scores clamped to 0–100.
