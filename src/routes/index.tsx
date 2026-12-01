@@ -53,7 +53,7 @@ function Index() {
     <div className="min-h-screen">
       <header className="border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <span className="font-display text-base">SC Strategy Fit Explorer</span>
+          <span className="min-w-0 truncate font-display text-base">Supply Chain Strategy Fit Explorer</span>
           <nav aria-label="Sections" className="hidden gap-5 text-sm text-muted-foreground sm:flex">
             <a href="#explore" className="hover:text-foreground">Explorer</a>
             <a href="#method" className="hover:text-foreground">Method</a>
@@ -102,6 +102,32 @@ function Index() {
               </ul>
             </aside>
           </div>
+
+          <section aria-labelledby="glance" className="mt-10 rounded-xl border bg-card p-5">
+            <h2 id="glance" className="font-display text-xl">Coursework question → options considered → what this demo explores</h2>
+            <div className="mt-4 grid gap-5 text-sm md:grid-cols-3">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest text-accent">01 · Coursework question</p>
+                <p className="mt-2">In substance: how should a global TV manufacturer improve its production and delivery supply-chain capability while shifting toward smart products and services in a changing market?</p>
+                <p className="mt-2 text-xs text-muted-foreground">Collaborative SRH Hamburg Supply Chain Planning coursework (Semester 1). Paraphrased; no case text reproduced.</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest text-accent">02 · Routes proposed in the coursework</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  <li>Supplier investment / backward integration</li>
+                  <li>Vertical integration and ecosystem building</li>
+                  <li>A “dual+” direction: intelligence + Internet, products + services</li>
+                  <li>Push–pull planning</li>
+                </ul>
+                <p className="mt-2 text-xs text-muted-foreground">Student proposals for discussion — not implemented, verified or measured company outcomes.</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest text-accent">03 · What this 2026 demo lets you explore</p>
+                <p className="mt-2">One of those themes — push, pull and hybrid postponement planning — as an independent heuristic simulator for a <strong>fictional</strong> manufacturer with <strong>synthetic</strong> inputs.</p>
+                <p className="mt-2 text-xs text-muted-foreground">Independent rebuild with Lovable and AI assistance. Not the original case solution; no case data, results or slide visuals.</p>
+              </div>
+            </div>
+          </section>
 
           <div className="mt-10 rounded-xl border bg-secondary/60 p-5">
             <h2 className="font-display text-xl">How to explore</h2>
@@ -224,9 +250,10 @@ function Index() {
               General themes from SRH Hamburg supply-chain coursework that informed what this prototype lets you explore. No case
               text, company names, data, charts, scores or conclusions from any paid case study are reproduced.
             </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 ["Strategic alignment", "Fit index weights responsiveness against efficiency based on customer tolerance."],
+                ["Smart products & services", "Context only: the coursework’s “dual+” and ecosystem proposals are not modelled here."],
                 ["Push / pull planning", "Three archetypes and the moving stock-holding point in the flow diagram."],
                 ["Supplier flexibility", "Lead-time variability slider and its effect on pull and hybrid."],
                 ["Product variety", "Variety slider raising push inventory and all complexity scores."],

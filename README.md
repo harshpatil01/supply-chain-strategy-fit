@@ -9,8 +9,13 @@ An interactive learning simulator that asks: *how should a fictional consumer-te
 - **What it is:** an educational heuristic prototype. Not professional supply-chain work, not a business deployment, not an optimiser or forecast.
 - **Data:** a wholly fictional manufacturer and fully synthetic inputs and results.
 
+## Coursework question → options considered → what this demo explores
+- **Coursework question (paraphrased):** how should a global TV manufacturer improve its production and delivery supply-chain capability while shifting toward smart products and services in a changing market? (Collaborative SRH Hamburg coursework, Semester 1, Supply Chain Planning.)
+- **Routes proposed in the coursework:** supplier investment / backward integration; vertical integration and ecosystem building; a “dual+” direction (intelligence + Internet, products + services); push–pull planning. These were student proposals for discussion — not implemented, verified or measured company outcomes.
+- **What this demo explores:** the push–pull planning theme only, as an independent heuristic simulator of push, pull and hybrid postponement for a fictional manufacturer with synthetic inputs. It is not the original case solution.
+
 ## Source and theme note
-Informed only by general SRH Hamburg coursework themes: aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild made with Lovable and AI assistance. It contains no case-study text, company names, data, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
+Informed only by general SRH Hamburg coursework themes: aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild made with Lovable and AI assistance. It contains no case-study text, company names, case dataset, original numerical results, slide visuals, paid material, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
 
 ## Synthetic-data notice
 Every input, preset and result is synthetic. Scores are unitless 0–100 values meant for comparison within the app only.
