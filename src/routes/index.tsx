@@ -7,6 +7,7 @@ import { RouteRail } from "@/components/explorer/RouteRail";
 import { STRATEGY_CLASS } from "@/components/explorer/strategy-style";
 import { SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, type Inputs, type StrategyId } from "@/lib/model";
 
+const SITE_URL = "https://supply-chain-strategy-fit-explorer.lovable.app";
 const TITLE = "Supply Chain Strategy Fit Explorer — interactive learning prototype";
 const DESC =
   "University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026. Fictional, synthetic simulator of only push, pull and hybrid planning heuristics, made with Lovable and AI assistance.";
@@ -19,8 +20,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: Index,
 });

@@ -2,6 +2,8 @@
 
 > University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026.
 
+**Live demo:** [supply-chain-strategy-fit-explorer.lovable.app](https://supply-chain-strategy-fit-explorer.lovable.app)
+
 An interactive learning simulator that asks: *how should a fictional consumer-technology manufacturer balance cost, responsiveness, inventory exposure and operating complexity as demand, product variety and supplier lead times change?* It compares three planning archetypes — **forecast-led push**, **order-led pull** and **hybrid postponement** — using transparent, explicitly defined heuristic scores.
 
 ## For recruiters (30 seconds)
