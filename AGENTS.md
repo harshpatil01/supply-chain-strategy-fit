@@ -33,6 +33,6 @@ use the editor.
 - All scoring logic lives in `src/lib/model.ts` as pure functions; UI only renders it — keeps formulas testable and matching the README/Method table.
 - When a formula changes, update the Method table in `src/routes/index.tsx`, README formulas and `src/test/model.test.ts` together — the app promises transparency.
 - Strategy colours are the `--push/--pull/--hybrid` tokens via `strategy-style.ts` — one source for chart and card colours.
-- Visual direction is the editorial "Supply Chain Strategy Studio": ivory paper, ink type, one orange accent, § markers and rule lines, no rounded cards or gradients — keeps this project distinct from the other portfolio dashboards.
+- Visual direction is an editorial decision workbench: ivory paper, ink type, one orange accent, § markers and rule lines, no rounded cards or gradients — keeps this project distinct from the other portfolio dashboards.
 - Route motion lives in `FlowDiagram.tsx` via the `travel` keyframe; when paused or reduced-motion, markers render static — never a live-feed look.
 - Outcome importance scales base fit weights by importance ÷ 50 (default 50 = unchanged) and the decoupling-point insight reuses the nearest archetype's scores — so presets and tests stay valid without new coefficients.

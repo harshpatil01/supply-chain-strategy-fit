@@ -1,8 +1,14 @@
-# Supply Chain Strategy Fit Explorer
+# Supply Chain Strategy Fit: TCL Multimedia Case
 
-> University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026.
+> University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026.
 
-**Live demo:** [supply-chain-strategy-fit-explorer.lovable.app](https://supply-chain-strategy-fit-explorer.lovable.app)
+**Live demo:** [supply-chain-strategy-fit.lovable.app](https://supply-chain-strategy-fit.lovable.app)
+
+**Code:** [github.com/harshpatil01/supply-chain-strategy-fit](https://github.com/harshpatil01/supply-chain-strategy-fit)
+
+Analysis of a global TV manufacturer's supply chain strategy — supplier integration, the shift to smart products and services, and push–pull planning — explored here as a push/pull/hybrid strategy-fit simulator.
+
+The company modelled here is fictional and no case data is used.
 
 An interactive learning simulator that asks: *how should a fictional consumer-technology manufacturer balance cost, responsiveness, inventory exposure and operating complexity as demand, product variety and supplier lead times change?* It compares three planning archetypes — **forecast-led push**, **order-led pull** and **hybrid postponement** — using transparent, explicitly defined heuristic scores.
 
@@ -17,13 +23,13 @@ An interactive learning simulator that asks: *how should a fictional consumer-te
 - **What this demo explores:** the push–pull planning theme only, as Harsh Patil's independent 2026 rebuild: a heuristic simulator of push, pull and hybrid postponement for a fictional manufacturer with synthetic inputs, made with Lovable and AI assistance. The other coursework routes remain context and are not modelled. This is not the original case solution or a real business recommendation.
 
 ## Source and theme note
-Informed only by general SRH Hamburg coursework themes (2023–2024): aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild by Harsh Patil, made with Lovable and AI assistance. It contains no case-study text, company names, case dataset, original numerical results, slide visuals, paid material, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
+Informed only by general SRH Hamburg coursework themes (2023–2024): aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild by Harsh Patil, made with Lovable and AI assistance. It contains no case-study text, case dataset, original numerical results, slide visuals, paid material, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
 
 ## Synthetic-data notice
 Every input, preset and result is synthetic. Scores are unitless 0–100 values meant for comparison within the app only.
 
 ## Features
-Visual direction: an editorial “Supply Chain Strategy Studio” decision workbench — warm ivory paper, deep ink typography, a restrained safety-orange accent, numbered § section markers and thin rule lines instead of dashboard cards.
+Visual direction: an editorial decision workbench — warm ivory paper, deep ink typography, a restrained safety-orange accent, numbered § section markers and thin rule lines instead of dashboard cards.
 
 - Opening spread with the decision question, a compact coursework/rebuild disclosure and one large annotated route illustration (Fig. 1: supplier → components → configuration → distribution → customer). On phones, the same five stages become a vertical route with no sideways swipe.
 - Route-selection rail for push, pull and hybrid postponement with a fit index each; choosing a route moves the decoupling point and reroutes the material and order markers. Motion is illustrative, never a live feed.

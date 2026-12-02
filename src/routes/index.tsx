@@ -8,10 +8,10 @@ import { STRATEGY_CLASS } from "@/components/explorer/strategy-style";
 import { DecouplingPanel, ImportancePanel, SensitivityTable } from "@/components/explorer/Insights";
 import { DECOUPLE, DEFAULT_IMPORTANCE, SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, keyTakeaway, type Importance, type Inputs, type StrategyId } from "@/lib/model";
 
-const SITE_URL = "https://supply-chain-strategy-fit-explorer.lovable.app";
-const TITLE = "Supply Chain Strategy Fit Explorer — interactive learning prototype";
+const SITE_URL = "https://supply-chain-strategy-fit.lovable.app";
+const TITLE = "Supply Chain Strategy Fit: TCL Multimedia Case — interactive demo";
 const DESC =
-  "University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026. Fictional, synthetic simulator of only push, pull and hybrid planning heuristics, made with Lovable and AI assistance.";
+  "University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. The company modelled here is fictional and no case data is used. Push/pull/hybrid strategy-fit simulator made with Lovable and AI assistance.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -101,9 +101,9 @@ function Index() {
     <div className="min-h-screen">
       <header className="mx-auto max-w-6xl px-5">
         <div className="flex items-center justify-between gap-4 border-b py-3">
-          <span className="min-w-0 truncate font-mono text-[11px] uppercase tracking-[0.2em]">Supply Chain Strategy Studio <span className="text-muted-foreground">/ No. 2026</span></span>
+          <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.2em]">Supply Chain Strategy Fit: TCL Multimedia Case <span className="text-muted-foreground">/ No. 2026</span></span>
           <nav aria-label="Sections" className="hidden gap-5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:flex">
-            <a href="#explore" className="hover:text-foreground">Explorer</a>
+            <a href="#explore" className="hover:text-foreground">Simulator</a>
             <a href="#method" className="hover:text-foreground">Method</a>
             <a href="#limitations" className="hover:text-foreground">Limitations</a>
             <a href="#coursework" className="hover:text-foreground">Coursework mapping</a>
@@ -115,9 +115,10 @@ function Index() {
         {/* Opening spread */}
         <section className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:pt-14">
           <p className="marker-num">
-            University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in 2026.
+            University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026.
           </p>
-          <h1 className="mt-2 font-display text-lg font-medium sm:text-xl">Supply Chain Strategy Fit Explorer</h1>
+          <h1 className="mt-2 font-display text-lg font-medium sm:text-xl">Supply Chain Strategy Fit: TCL Multimedia Case</h1>
+          <p className="mt-2 text-sm text-muted-foreground">The company modelled here is fictional and no case data is used.</p>
           <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <div className="animate-rise min-w-0">
               <p className="font-display text-[2.6rem] font-light leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
@@ -125,8 +126,7 @@ function Index() {
                 <em className="text-accent">services converge?</em>
               </p>
               <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-                A decision workbench for a fictional consumer-technology manufacturer: balance <em>cost</em>, <em>responsiveness</em>,{" "}
-                <em>inventory exposure</em> and <em>operating complexity</em> as demand, product variety and supplier lead times change.
+                Analysis of a global TV manufacturer's supply chain strategy — supplier integration, the shift to smart products and services, and push–pull planning — explored here as a push/pull/hybrid strategy-fit simulator.
               </p>
               <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-wider">
                 <a href="#explore" className="border-b-2 border-accent pb-1 hover:text-accent">→ Try a scenario</a>
@@ -361,8 +361,7 @@ function Index() {
       <footer className="mx-auto max-w-6xl px-5">
         <div className="space-y-1 border-t-2 rule-strong py-8 text-xs text-muted-foreground">
           <p>
-            University Project (SRH Hamburg), collaborative coursework, 2023–2024; independently rebuilt as an interactive demo in
-            2026 by Harsh Patil, with Lovable and AI assistance.
+            University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. Built by Harsh Patil with Lovable and AI assistance.
           </p>
           <p>All data is synthetic; the manufacturer is fictional. MIT licence for this rebuild.</p>
           <p className="pt-2 text-foreground">
