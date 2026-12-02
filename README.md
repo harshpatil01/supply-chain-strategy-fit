@@ -30,6 +30,9 @@ Visual direction: an editorial “Supply Chain Strategy Studio” decision workb
 - “Decision parameters” instrument panel: three presets (stable demand, volatile demand, high-variety mix) and five editable synthetic gauges, with a plain-language “why this fits” annotation.
 - Strategy profile: one 0–100 scale per metric (cost pressure, inventory exposure, responsiveness, complexity) with a marker per route.
 - Method formulas keep a semantic table on wider screens and switch to labelled metric groups on phones; the fit equation wraps by term.
+- “What drives the fit”: an input → outcome table showing how many points each input moves each score for the chosen route, plus four outcome-importance sliders that re-rank the routes live.
+- Decoupling-point slider: move the stock point from supplier to customer and see where stock sits, stages built to forecast vs to order, expected customer lead time, inventory exposure and responsiveness.
+- A “Key takeaway” sentence that updates with the scenario and priorities.
 - Pause/play control; `prefers-reduced-motion` starts paused with static markers. Keyboard-accessible controls (arrow keys on the route rail), visible focus, phone-friendly layout.
 
 ## Formulas
@@ -42,7 +45,9 @@ Inputs normalised to 0–1: P predictability, V variety, L supplier lead-time va
 | Responsiveness (higher better) | 90−35(1−P)−20V | 70−40L−10V | 55+25C−20L |
 | Complexity (lower better) | 30+25V+10L | 35+25L+15V | 45+20(1−C)+10V |
 
-Fit index = [0.30·(100−cost) + 0.25·(100−inventory) + w_R·responsiveness + 0.15·(100−complexity)] ÷ Σw, with w_R = 0.15 + 0.30·(1−T).
+Fit index = [0.30·(100−cost) + 0.25·(100−inventory) + w_R·responsiveness + 0.15·(100−complexity)] ÷ Σw, with w_R = 0.15 + 0.30·(1−T); each weight is then multiplied by its outcome importance ÷ 50 (sliders default to 50, leaving the base weights unchanged).
+
+Decoupling point d (0 Supplier … 4 Customer): expected customer lead time = 5 + (4 − d)·(15 + 10L), on a 0–100 relative scale. Inventory exposure and responsiveness come from the nearest archetype (d = 0 pull, 1–2 hybrid, 3–4 push).
 
 Coefficients are illustrative assumptions, not fitted to data. Source: `src/lib/model.ts`.
 
@@ -57,6 +62,9 @@ bun run test     # calculation tests in src/test/model.test.ts
 - Educational heuristic only — not an optimiser, forecast, recommendation or cost model.
 - Linear effects; ignores capacity, transport, network geography, capital cost and multi-echelon dynamics.
 - Presets were chosen to illustrate each archetype; they are not evidence about any real business.
+
+## Author
+Built by Harsh Patil · [LinkedIn](https://linkedin.com/in/harshpatil05) · [GitHub](https://github.com/harshpatil01)
 
 ## Attribution
 The 2026 interactive implementation is an independent rebuild by Harsh Patil, made with AI assistance (Lovable). The original SRH Hamburg coursework (2023–2024) was collaborative work, and this project does not claim sole authorship of it.

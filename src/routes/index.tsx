@@ -5,7 +5,8 @@ import { FlowDiagram } from "@/components/explorer/FlowDiagram";
 import { StrategyProfile } from "@/components/explorer/Comparison";
 import { RouteRail } from "@/components/explorer/RouteRail";
 import { STRATEGY_CLASS } from "@/components/explorer/strategy-style";
-import { SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, type Inputs, type StrategyId } from "@/lib/model";
+import { DecouplingPanel, ImportancePanel, SensitivityTable } from "@/components/explorer/Insights";
+import { DECOUPLE, DEFAULT_IMPORTANCE, SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, keyTakeaway, type Importance, type Inputs, type StrategyId } from "@/lib/model";
 
 const SITE_URL = "https://supply-chain-strategy-fit-explorer.lovable.app";
 const TITLE = "Supply Chain Strategy Fit Explorer — interactive learning prototype";
@@ -77,15 +78,24 @@ function Index() {
   const [scenarioId, setScenarioId] = useState<string | null>(first.id);
   const [flowStrategy, setFlowStrategy] = useState<StrategyId | null>(null);
   const [playing, setPlaying] = useState(true);
+  const [importance, setImportance] = useState<Importance>(DEFAULT_IMPORTANCE);
+  const [decouple, setDecouple] = useState<number | null>(null);
+  const [tableStrategy, setTableStrategy] = useState<StrategyId | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
 
-  const results = useMemo(() => evaluate(inputs), [inputs]);
-  const best = useMemo(() => bestFit(inputs), [inputs]);
-  const reasons = useMemo(() => explainFit(inputs), [inputs]);
+  const results = useMemo(() => evaluate(inputs, importance), [inputs, importance]);
+  const best = useMemo(() => bestFit(inputs, importance), [inputs, importance]);
+  const reasons = useMemo(() => explainFit(inputs, importance), [inputs, importance]);
+  const takeaway = useMemo(() => keyTakeaway(inputs, importance), [inputs, importance]);
   const shown = flowStrategy ?? best.id;
+  const stage = decouple ?? DECOUPLE[shown];
+  const selectRoute = (s: StrategyId) => {
+    setFlowStrategy(s);
+    setDecouple(null);
+  };
 
   return (
     <div className="min-h-screen">
@@ -146,7 +156,7 @@ function Index() {
           </div>
 
           <div className="mt-12">
-            <FlowDiagram strategy={shown} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
+            <FlowDiagram strategy={shown} decouple={stage} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
           </div>
         </section>
 
@@ -156,11 +166,15 @@ function Index() {
             <Marker n="01">Choose a route</Marker>
             <h2 className="mt-4 font-display text-4xl font-light sm:text-5xl">Try a scenario</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Select a route to reroute the markers in Fig. 1 (arrow keys work too). It defaults to the current best fit. Every number on this page is synthetic and comes from the formulas under “How the model works”.
+              Select a route to reroute the markers in Fig. 1 (arrow keys work too). It defaults to the current best fit.
             </p>
             <div className="mt-6" aria-live="polite">
-              <RouteRail results={results} bestId={best.id} selected={shown} onSelect={setFlowStrategy} />
+              <RouteRail results={results} bestId={best.id} selected={shown} onSelect={selectRoute} />
             </div>
+            <p className="mt-6 border-l-4 border-accent pl-4 font-display text-xl leading-snug sm:text-2xl" aria-live="polite">
+              <span className="mb-1 block font-mono text-[11px] uppercase not-italic tracking-widest text-accent">Key takeaway</span>
+              {takeaway}
+            </p>
 
             <div className="mt-14"><Marker n="02">Decision parameters</Marker></div>
             <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
@@ -192,9 +206,7 @@ function Index() {
                     </li>
                   ))}
                 </ol>
-                <p className="mt-5 border-l-2 border-accent pl-3 text-xs text-muted-foreground">
-                  “Fit” is a heuristic index for learning, not a recommendation. Close scores mean the trade-off is genuinely balanced.
-                </p>
+                <p className="mt-5 text-xs text-muted-foreground">Close scores mean the trade-off is genuinely balanced.</p>
                 <div className="mt-8 border-t pt-4">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">How to explore</p>
                   <ol className="mt-2 space-y-1 text-sm">
@@ -210,17 +222,31 @@ function Index() {
             <h3 className="mt-4 font-display text-3xl font-light">Live comparison</h3>
             <p className="mt-1 text-sm text-muted-foreground">Each scale runs 0–100; the larger marker is the route selected in § 01.</p>
             <div className="mt-5"><StrategyProfile results={results} selected={shown} /></div>
+
+            <div className="mt-14"><Marker n="04">What drives the fit</Marker></div>
+            <h3 className="mt-4 font-display text-3xl font-light">Inputs, outcomes and your priorities</h3>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">The table shows how each input moves each score for one route. Re-weight the four outcomes to see which route fits your priorities.</p>
+            <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+              <SensitivityTable inputs={inputs} strategy={tableStrategy ?? shown} onStrategy={setTableStrategy} />
+              <ImportancePanel inputs={inputs} importance={importance} results={results}
+                onChange={(k, v) => setImportance((p) => ({ ...p, [k]: v }))} onReset={() => setImportance(DEFAULT_IMPORTANCE)} />
+            </div>
+
+            <div className="mt-14"><Marker n="05">Decoupling point</Marker></div>
+            <h3 className="mt-4 font-display text-3xl font-light">Move the stock point</h3>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Where stock waits decides what is built ahead and how long a customer waits. Choosing a route above resets it.</p>
+            <div className="mt-6"><DecouplingPanel inputs={inputs} stage={stage} onStage={setDecouple} /></div>
           </div>
         </section>
 
         {/* Method */}
         <section id="method" className="mx-auto max-w-6xl scroll-mt-4 px-5 pb-14">
-          <Marker n="04">Method</Marker>
+          <Marker n="06">Method</Marker>
           <h2 className="mt-4 font-display text-4xl font-light">How the model works</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground">
+            This is a heuristic teaching model: hand-picked coefficients express textbook directions of effect and are not fitted to any data.
             Inputs are 0–100 sliders, normalised to 0–1 (P predictability, V variety, L supplier lead-time variability,
-            C commonality, T tolerance). Each score is a hand-written linear heuristic clamped to 0–100. Coefficients are
-            illustrative assumptions chosen to express textbook directions of effect — they are not fitted to any data.
+            C commonality, T tolerance); each score is clamped to 0–100.
           </p>
           <div className="mt-6 border-y-2 rule-strong md:hidden">
             <h3 className="sr-only">Heuristic formulas per strategy</h3>
@@ -268,14 +294,19 @@ function Index() {
                 <span>] ÷ Σw</span>
               </p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span>where</span><span className="whitespace-nowrap">w<sub>R</sub> = 0.15 + 0.30·(1−T)</span>
+                <span>where</span><span className="whitespace-nowrap">w<sub>R</sub> = 0.15 + 0.30·(1−T),</span><span className="whitespace-nowrap">each w × importance ÷ 50</span>
               </p>
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">Responsiveness counts for more when customers tolerate less waiting.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Responsiveness counts for more when customers tolerate less waiting. Importance sliders default to 50, which leaves the base weights unchanged.</p>
+          </div>
+          <div className="mt-6 border-l-4 border-foreground pl-5">
+            <h3 className="font-medium">Decoupling point</h3>
+            <p className="mt-2 font-mono text-xs leading-relaxed sm:text-sm">lead time = 5 + (4 − d)·(15 + 10L)</p>
+            <p className="mt-2 text-sm text-muted-foreground">d is the stock stage (0 Supplier … 4 Customer). Inventory and responsiveness come from the nearest archetype: d = 0 pull, 1–2 hybrid, 3–4 push.</p>
           </div>
 
 
-          <div className="mt-14"><Marker n="05">Assumptions & limitations</Marker></div>
+          <div className="mt-14"><Marker n="07">Assumptions & limitations</Marker></div>
           <div className="mt-6 grid gap-10 md:grid-cols-2">
             <div id="assumptions">
               <h2 className="font-display text-2xl">Assumptions</h2>
@@ -300,13 +331,11 @@ function Index() {
 
         {/* Coursework */}
         <section id="coursework" className="mx-auto max-w-6xl scroll-mt-4 px-5 pb-16">
-          <Marker n="06">Coursework mapping</Marker>
+          <Marker n="08">Coursework mapping</Marker>
           <h2 className="mt-4 font-display text-4xl font-light">Coursework theme mapping</h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             General themes from the SRH Hamburg supply-chain coursework (2023–2024) that informed what this prototype lets you
-            explore. No case
-            text, company names, data, charts, scores or conclusions from any paid case study are reproduced. The four routes in
-            the opening are student proposals for discussion — not implemented, verified or measured company outcomes.
+            explore. The four routes in the opening are student proposals, not company outcomes.
           </p>
           <dl className="mt-6 grid border-t sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -336,6 +365,10 @@ function Index() {
             2026 by Harsh Patil, with Lovable and AI assistance.
           </p>
           <p>All data is synthetic; the manufacturer is fictional. MIT licence for this rebuild.</p>
+          <p className="pt-2 text-foreground">
+            Built by Harsh Patil · <a href="https://linkedin.com/in/harshpatil05" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">LinkedIn</a>
+            {" · "}<a href="https://github.com/harshpatil01" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">GitHub</a>
+          </p>
         </div>
       </footer>
     </div>

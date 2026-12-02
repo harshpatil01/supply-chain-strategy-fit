@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestFit, evaluate, fitIndex, scoreStrategy, SCENARIOS, type Inputs } from "@/lib/model";
+import { bestFit, decouplingInsight, DEFAULT_IMPORTANCE, evaluate, fitIndex, keyTakeaway, scoreStrategy, sensitivity, SCENARIOS, type Inputs } from "@/lib/model";
 
 const base: Inputs = { predictability: 50, variety: 50, leadVariability: 50, commonality: 50, tolerance: 50 };
 const scenario = (id: string) => SCENARIOS.find((s) => s.id === id)!.inputs;
@@ -43,5 +43,29 @@ describe("heuristic model", () => {
     expect(bestFit(scenario("stable")).id).toBe("push");
     expect(bestFit(scenario("volatile")).id).toBe("pull");
     expect(bestFit(scenario("variety")).id).toBe("hybrid");
+  });
+
+  it("neutral importance leaves the fit unchanged; zeroing other outcomes ranks on that outcome alone", () => {
+    const s = { cost: 40, inventory: 30, responsiveness: 70, complexity: 50 };
+    expect(fitIndex(s, base, DEFAULT_IMPORTANCE)).toBe(fitIndex(s, base));
+    const only = { cost: 0, inventory: 0, responsiveness: 100, complexity: 0 };
+    const top = bestFit(base, only);
+    const maxResp = Math.max(...evaluate(base).map((r) => r.scores.responsiveness));
+    expect(top.scores.responsiveness).toBe(maxResp);
+  });
+
+  it("sensitivity reports the formula slope, e.g. push inventory −40 per unit of predictability", () => {
+    expect(sensitivity("push", base).predictability.inventory).toBe(-40);
+    expect(sensitivity("pull", base).leadVariability.responsiveness).toBe(-40);
+  });
+
+  it("moving the decoupling point downstream shortens customer lead time", () => {
+    expect(decouplingInsight(0, base).leadTime).toBe(85); // 5 + 4·(15 + 5)
+    expect(decouplingInsight(4, base).leadTime).toBe(5);
+    expect(decouplingInsight(1, base).archetype).toBe("hybrid");
+  });
+
+  it("key takeaway names the current best route", () => {
+    expect(keyTakeaway(scenario("variety"))).toMatch(/hybrid postponement scores best/);
   });
 });

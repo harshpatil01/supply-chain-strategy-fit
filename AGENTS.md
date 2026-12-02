@@ -35,3 +35,4 @@ use the editor.
 - Strategy colours are the `--push/--pull/--hybrid` tokens via `strategy-style.ts` — one source for chart and card colours.
 - Visual direction is the editorial "Supply Chain Strategy Studio": ivory paper, ink type, one orange accent, § markers and rule lines, no rounded cards or gradients — keeps this project distinct from the other portfolio dashboards.
 - Route motion lives in `FlowDiagram.tsx` via the `travel` keyframe; when paused or reduced-motion, markers render static — never a live-feed look.
+- Outcome importance scales base fit weights by importance ÷ 50 (default 50 = unchanged) and the decoupling-point insight reuses the nearest archetype's scores — so presets and tests stay valid without new coefficients.

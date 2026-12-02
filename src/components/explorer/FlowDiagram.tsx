@@ -1,16 +1,14 @@
 import type { CSSProperties } from "react";
 import { Pause, Play } from "lucide-react";
-import { STRATEGY_META, type StrategyId } from "@/lib/model";
+import { DECOUPLE, STAGES, STRATEGY_META, type StrategyId } from "@/lib/model";
 
 /** Large annotated route illustration: supplier → customer, with the decoupling point moving per strategy. */
-const STAGES = ["Supplier", "Components", "Configuration", "Distribution", "Customer"];
 const X = [70, 285, 500, 715, 930];
 const Y = 190;
 const MOBILE_X = 48;
 const MOBILE_ORDER_X = 16;
 const MOBILE_Y = [48, 158, 268, 378, 488];
-/** Index of the stage where stock is held to forecast (decoupling point). */
-export const DECOUPLE: Record<StrategyId, number> = { push: 3, pull: 0, hybrid: 1 };
+export { DECOUPLE };
 
 const CAPTION: Record<StrategyId, string> = {
   push: "A forecast drives production forward; finished goods wait in distribution until a customer buys.",
@@ -22,6 +20,8 @@ interface Props {
   strategy: StrategyId;
   playing: boolean;
   onTogglePlay: () => void;
+  /** Optional decoupling stage override (0–4); defaults to the strategy's own. */
+  decouple?: number;
 }
 
 type Lane = { from: number; to: number; y: number; kind: "forecast" | "order" | "fulfil"; dur: number; count: number };
@@ -43,11 +43,11 @@ function mobileLanes(d: number): MobileLane[] {
   return out;
 }
 
-export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
-  const d = DECOUPLE[strategy];
+export function FlowDiagram({ strategy, playing, onTogglePlay, decouple }: Props) {
+  const d = decouple ?? DECOUPLE[strategy];
   const xd = X[d]!;
   const mobileYd = MOBILE_Y[d]!;
-  const routeLabel = `Illustrative route diagram for ${STRATEGY_META[strategy].name}: stock is held at ${STAGES[d]}. ${CAPTION[strategy]}`;
+  const routeLabel = `Illustrative route diagram for ${STRATEGY_META[strategy].name}: stock is held at ${STAGES[d]}.`;
   return (
     <figure className="border-y-2 rule-strong py-5" aria-labelledby="route-cap">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -114,7 +114,7 @@ export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
                 ? ({ "--from": `${l.from}px`, "--to": `${l.to}px`, animation: `travel ${l.dur}s linear ${(k * l.dur) / l.count}s infinite both` } as CSSProperties)
                 : { transform: `translateX(${l.from + ((l.to - l.from) * (k + 1)) / (l.count + 1)}px)` };
               return (
-                <g key={`${strategy}-${li}-${k}`} style={style}>
+                <g key={`${strategy}-${d}-${li}-${k}`} style={style}>
                   {l.kind === "order" ? (
                     <rect x={-8} y={l.y - 5} width={16} height={10} className="fill-background stroke-foreground" strokeWidth={2} />
                   ) : (
@@ -164,7 +164,7 @@ export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
               ? ({ "--from": `${l.from}px`, "--to": `${l.to}px`, animation: `travel-y ${l.dur}s linear ${(k * l.dur) / l.count}s infinite both` } as CSSProperties)
               : { transform: `translateY(${l.from + ((l.to - l.from) * (k + 1)) / (l.count + 1)}px)` };
             return (
-              <g key={`mobile-${strategy}-${li}-${k}`} style={style}>
+              <g key={`mobile-${strategy}-${d}-${li}-${k}`} style={style}>
                 {l.kind === "order" ? (
                   <rect x={l.x - 6} y={-4} width={12} height={8} className="fill-background stroke-foreground" strokeWidth={2} />
                 ) : (
@@ -177,14 +177,14 @@ export function FlowDiagram({ strategy, playing, onTogglePlay }: Props) {
       </svg>
 
       <figcaption id="route-cap" className="mt-4 grid gap-3 text-sm md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
-        <span className="max-w-2xl">{CAPTION[strategy]}</span>
+        <span className="max-w-2xl">{d === DECOUPLE[strategy] ? CAPTION[strategy] : `Custom stock point at ${STAGES[d]}: stages up to here run to forecast, the rest run after a customer order.`}</span>
         <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
           <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-foreground" aria-hidden /> Material to forecast</li>
           <li className="flex items-center gap-1.5"><span className="h-2 w-4 border-2 border-foreground" aria-hidden /> Customer order</li>
           <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-accent" aria-hidden /> Material to order</li>
         </ul>
       </figcaption>
-      <p className="mt-2 font-mono text-[11px] text-muted-foreground">Illustrative schematic only — motion responds to your route choice; it is not a live or real-time feed.</p>
+      <p className="mt-2 font-mono text-[11px] text-muted-foreground">Illustrative motion — responds to your choices, not a live feed.</p>
     </figure>
   );
 }

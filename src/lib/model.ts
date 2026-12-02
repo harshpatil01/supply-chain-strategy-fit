@@ -59,15 +59,27 @@ export function scoreStrategy(id: StrategyId, i: Inputs): Scores {
   }
 }
 
-/** Weights. Responsiveness matters more when customers tolerate less waiting. */
-export function weights(i: Inputs): Scores {
+/** User-set importance per outcome, 0–100. 50 = neutral (base weight unchanged). */
+export type Importance = Scores;
+export const DEFAULT_IMPORTANCE: Importance = { cost: 50, inventory: 50, responsiveness: 50, complexity: 50 };
+
+/**
+ * Weights. Base weights, with responsiveness mattering more when customers tolerate less waiting,
+ * each multiplied by importance ÷ 50. If every importance is 0, the base weights are used.
+ */
+export function weights(i: Inputs, imp: Importance = DEFAULT_IMPORTANCE): Scores {
   const T = n(i.tolerance);
-  return { cost: 0.3, inventory: 0.25, responsiveness: 0.15 + 0.3 * (1 - T), complexity: 0.15 };
+  const base: Scores = { cost: 0.3, inventory: 0.25, responsiveness: 0.15 + 0.3 * (1 - T), complexity: 0.15 };
+  const m = (k: MetricId) => clamp(imp[k]) / 50;
+  if (METRICS.every((k) => m(k) === 0)) return base;
+  return { cost: base.cost * m("cost"), inventory: base.inventory * m("inventory"), responsiveness: base.responsiveness * m("responsiveness"), complexity: base.complexity * m("complexity") };
 }
 
+export const METRICS: MetricId[] = ["cost", "inventory", "responsiveness", "complexity"];
+
 /** Fit index 0–100: weighted average of (100 − pressure) and responsiveness. */
-export function fitIndex(s: Scores, i: Inputs): number {
-  const w = weights(i);
+export function fitIndex(s: Scores, i: Inputs, imp: Importance = DEFAULT_IMPORTANCE): number {
+  const w = weights(i, imp);
   const total = w.cost + w.inventory + w.responsiveness + w.complexity;
   const sum =
     w.cost * (100 - s.cost) +
@@ -79,15 +91,15 @@ export function fitIndex(s: Scores, i: Inputs): number {
 
 export const STRATEGIES: StrategyId[] = ["push", "pull", "hybrid"];
 
-export function evaluate(i: Inputs): StrategyResult[] {
+export function evaluate(i: Inputs, imp: Importance = DEFAULT_IMPORTANCE): StrategyResult[] {
   return STRATEGIES.map((id) => {
     const scores = scoreStrategy(id, i);
-    return { id, scores, fit: fitIndex(scores, i) };
+    return { id, scores, fit: fitIndex(scores, i, imp) };
   });
 }
 
-export function bestFit(i: Inputs): StrategyResult {
-  const res = evaluate(i);
+export function bestFit(i: Inputs, imp: Importance = DEFAULT_IMPORTANCE): StrategyResult {
+  const res = evaluate(i, imp);
   return res.reduce((a, b) => (b.fit > a.fit ? b : a), res[0]!);
 }
 
@@ -146,8 +158,8 @@ export const INPUT_META: { key: keyof Inputs; name: string; low: string; high: s
 ];
 
 /** Plain-language reasons for the current best fit. */
-export function explainFit(i: Inputs): string[] {
-  const best = bestFit(i).id;
+export function explainFit(i: Inputs, imp: Importance = DEFAULT_IMPORTANCE): string[] {
+  const best = bestFit(i, imp).id;
   const out: string[] = [];
   if (best === "push") {
     if (i.predictability >= 60) out.push("Demand is predictable, so forecast error — and the stock it strands — stays small.");
@@ -164,4 +176,89 @@ export function explainFit(i: Inputs): string[] {
   }
   if (out.length === 0) out.push("No single input dominates; the strategies score closely, so small changes can flip the result.");
   return out;
+}
+
+/** Score keys that the inputs move (tolerance only changes the responsiveness weight). */
+export const SCORE_INPUTS: (keyof Inputs)[] = ["predictability", "variety", "leadVariability", "commonality"];
+
+/**
+ * Sensitivity: change in each score when one input moves from 0 to 100,
+ * holding the other inputs at their current values (captures the V·(1−C) interaction).
+ */
+export function sensitivity(id: StrategyId, i: Inputs): Record<keyof Inputs, Scores> {
+  const out = {} as Record<keyof Inputs, Scores>;
+  for (const k of [...SCORE_INPUTS, "tolerance"] as (keyof Inputs)[]) {
+    const hi = scoreStrategy(id, { ...i, [k]: 100 });
+    const lo = scoreStrategy(id, { ...i, [k]: 0 });
+    out[k] = { cost: hi.cost - lo.cost, inventory: hi.inventory - lo.inventory, responsiveness: hi.responsiveness - lo.responsiveness, complexity: hi.complexity - lo.complexity };
+  }
+  return out;
+}
+
+/* ---------- Decoupling point ---------- */
+
+export const STAGES = ["Supplier", "Components", "Configuration", "Distribution", "Customer"] as const;
+/** Stage index where stock is held to forecast for each archetype. */
+export const DECOUPLE: Record<StrategyId, number> = { push: 3, pull: 0, hybrid: 1 };
+
+/** Archetype whose stock position is closest to a decoupling stage: 0 → pull, 1–2 → hybrid, 3–4 → push. */
+export function archetypeAt(d: number): StrategyId {
+  return d <= 0 ? "pull" : d <= 2 ? "hybrid" : "push";
+}
+
+export interface DecouplingInsight {
+  stage: number;
+  archetype: StrategyId;
+  /** Stages built to forecast, before the stock point. */
+  forecastStages: number;
+  /** Stages run after a customer order arrives. */
+  orderStages: number;
+  stockForm: "upstream" | "midstream" | "downstream";
+  /** Relative customer wait, 0–100: 5 + (4 − d)·(15 + 10L). */
+  leadTime: number;
+  /** Inventory exposure of the nearest archetype. */
+  inventory: number;
+  responsiveness: number;
+}
+
+export function decouplingInsight(d: number, i: Inputs): DecouplingInsight {
+  const stage = Math.round(clamp(d, 0, 4));
+  const archetype = archetypeAt(stage);
+  const s = scoreStrategy(archetype, i);
+  return {
+    stage,
+    archetype,
+    forecastStages: stage,
+    orderStages: 4 - stage,
+    stockForm: stage <= 1 ? "upstream" : stage === 2 ? "midstream" : "downstream",
+    leadTime: r(5 + (4 - stage) * (15 + 10 * n(i.leadVariability))),
+    inventory: s.inventory,
+    responsiveness: s.responsiveness,
+  };
+}
+
+/* ---------- Key takeaway ---------- */
+
+const DESCRIPTOR: Record<keyof Inputs, [string, string]> = {
+  predictability: ["erratic demand", "predictable demand"],
+  variety: ["a narrow product range", "high product variety"],
+  leadVariability: ["reliable suppliers", "unreliable supplier lead times"],
+  commonality: ["few shared parts", "high component commonality"],
+  tolerance: ["impatient customers", "customers willing to wait"],
+};
+
+/** One-sentence takeaway: the two most extreme inputs, the winner, its margin and the main reason. */
+export function keyTakeaway(i: Inputs, imp: Importance = DEFAULT_IMPORTANCE): string {
+  const res = [...evaluate(i, imp)].sort((a, b) => b.fit - a.fit);
+  const [top, second] = [res[0]!, res[1]!];
+  const keys = (Object.keys(DESCRIPTOR) as (keyof Inputs)[])
+    .filter((k) => Math.abs(i[k] - 50) >= 15)
+    .sort((a, b) => Math.abs(i[b] - 50) - Math.abs(i[a] - 50))
+    .slice(0, 2);
+  const lead = keys.length ? `With ${keys.map((k) => DESCRIPTOR[k][i[k] > 50 ? 1 : 0]).join(" and ")}` : "With balanced inputs";
+  const reason = explainFit(i, imp)[0]!;
+  const why = reason.charAt(0).toLowerCase() + reason.slice(1).replace(/\.$/, "");
+  const margin = top.fit - second.fit;
+  const gap = margin <= 2 ? `only narrowly ahead of ${STRATEGY_META[second.id].short.toLowerCase()}, ${top.fit} vs ${second.fit}` : `${top.fit} vs ${second.fit} for ${STRATEGY_META[second.id].short.toLowerCase()}`;
+  return `${lead}, ${STRATEGY_META[top.id].name.toLowerCase()} scores best (${gap}) because ${why}.`;
 }
