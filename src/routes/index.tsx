@@ -1,3 +1,4 @@
+import { Stress } from "@/components/explorer/Stress";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Controls } from "@/components/explorer/Controls";
@@ -6,7 +7,19 @@ import { StrategyProfile } from "@/components/explorer/Comparison";
 import { RouteRail } from "@/components/explorer/RouteRail";
 import { STRATEGY_CLASS } from "@/components/explorer/strategy-style";
 import { DecouplingPanel, ImportancePanel, SensitivityTable } from "@/components/explorer/Insights";
-import { DECOUPLE, DEFAULT_IMPORTANCE, SCENARIOS, STRATEGY_META, bestFit, evaluate, explainFit, keyTakeaway, type Importance, type Inputs, type StrategyId } from "@/lib/model";
+import {
+  DECOUPLE,
+  DEFAULT_IMPORTANCE,
+  SCENARIOS,
+  STRATEGY_META,
+  bestFit,
+  evaluate,
+  explainFit,
+  keyTakeaway,
+  type Importance,
+  type Inputs,
+  type StrategyId,
+} from "@/lib/model";
 
 const SITE_URL = "https://supply-chain-strategy-fit.lovable.app";
 const TITLE = "Supply Chain Strategy Fit: TCL Multimedia Case — interactive demo";
@@ -67,7 +80,9 @@ function Marker({ n, children }: { n: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline gap-4 border-t-2 rule-strong pt-3">
       <span className="marker-num">§ {n}</span>
-      <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{children}</span>
+      <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+        {children}
+      </span>
     </div>
   );
 }
@@ -101,62 +116,86 @@ function Index() {
     <div className="min-h-screen">
       <header className="mx-auto max-w-6xl px-5">
         <div className="flex items-center justify-between gap-4 border-b py-3">
-          <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.2em]">Supply Chain Strategy Fit: TCL Multimedia Case <span className="text-muted-foreground">/ No. 2026</span></span>
-          <nav aria-label="Sections" className="hidden gap-5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:flex">
-            <a href="#explore" className="hover:text-foreground">Simulator</a>
-            <a href="#method" className="hover:text-foreground">Method</a>
-            <a href="#limitations" className="hover:text-foreground">Limitations</a>
-            <a href="#coursework" className="hover:text-foreground">Coursework mapping</a>
+          <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.2em]">
+            Supply Chain Strategy Fit <span className="text-muted-foreground">/ No. 2026</span>
+          </span>
+          <nav
+            aria-label="Sections"
+            className="hidden gap-5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground sm:flex"
+          >
+            <a href="#explore" className="hover:text-foreground">
+              Simulator
+            </a>
+            <a href="#method" className="hover:text-foreground">
+              Method
+            </a>
+            <a href="#limitations" className="hover:text-foreground">
+              Limitations
+            </a>
+            <a href="#coursework" className="hover:text-foreground">
+              Coursework mapping
+            </a>
           </nav>
         </div>
       </header>
 
       <main>
-        {/* Opening spread */}
-        <section className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:pt-14">
-          <p className="marker-num">
-            University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026.
-          </p>
-          <h1 className="mt-2 font-display text-lg font-medium sm:text-xl">Supply Chain Strategy Fit: TCL Multimedia Case</h1>
-          <p className="mt-2 text-sm text-muted-foreground">The company modelled here is fictional and no case data is used.</p>
-          <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <div className="animate-rise min-w-0">
-              <p className="font-display text-[2.6rem] font-light leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-                How should a global TV maker redesign its supply chain as products and{" "}
-                <em className="text-accent">services converge?</em>
+        <section className="mx-auto max-w-6xl px-5 pt-8 pb-10">
+          <div className="grid gap-5 md:grid-cols-[1.65fr_1fr] items-end pb-7">
+            <h1 className="font-display text-5xl font-light tracking-tight sm:text-6xl lg:text-7xl">
+              Build ahead or <em className="text-accent">wait for orders?</em>
+            </h1>
+            <div>
+              <p>
+                Move one assumption to see when a fictional TV maker should build to forecast, wait
+                for orders or finish assembly later.
               </p>
-              <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-                Analysis of a global TV manufacturer's supply chain strategy — supplier integration, the shift to smart products and services, and push–pull planning — explored here as a push/pull/hybrid strategy-fit simulator.
+              <p className="mt-3 text-xs text-muted-foreground">
+                University Project (SRH Hamburg) · 2023–2024 · Interactive rebuild in 2026 ·
+                Illustrative scores
               </p>
-              <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-wider">
-                <a href="#explore" className="border-b-2 border-accent pb-1 hover:text-accent">→ Try a scenario</a>
-                <a href="#method" className="border-b-2 border-foreground pb-1 hover:text-accent">→ How the model works</a>
-              </div>
             </div>
-
-            <aside aria-labelledby="read30" className="animate-rise min-w-0 border-t-2 rule-strong pt-3 text-sm [animation-delay:120ms]">
-              <h2 id="read30" className="marker-num">Read this in 30 seconds</h2>
-              <dl className="mt-3 divide-y">
-                <div className="py-2.5">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">01 · Coursework question</dt>
-                  <dd className="mt-1">How a global TV manufacturer could improve production and delivery capability while shifting toward smart products and services. Collaborative SRH Hamburg Supply Chain Planning coursework (Semester 1, 2023–2024), paraphrased.</dd>
-                </div>
-                <div className="py-2.5">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">02 · Routes proposed (student proposals)</dt>
-                  <dd className="mt-1">
-                    <ul className="space-y-0.5">{OPTIONS.map((o) => <li key={o}>— {o}</li>)}</ul>
-                  </dd>
-                </div>
-                <div className="py-2.5">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">03 · This demo</dt>
-                  <dd className="mt-1">Explores the push–pull theme only, as Harsh Patil&rsquo;s independent 2026 rebuild: a heuristic simulator made with Lovable and AI assistance. The other coursework routes are context, not modelled features. Fictional company, <strong>fully synthetic data</strong>; not the original case solution or a business recommendation.</dd>
-                </div>
-              </dl>
-            </aside>
           </div>
-
-          <div className="mt-12">
-            <FlowDiagram strategy={shown} decouple={stage} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
+          <div className="flex flex-wrap gap-2 pb-5">
+            {SCENARIOS.map((s) => (
+              <button
+                key={s.id}
+                aria-pressed={scenarioId === s.id}
+                className="cursor-pointer border px-3 py-2 text-sm aria-pressed:bg-foreground aria-pressed:text-background"
+                onClick={() => {
+                  setInputs(s.inputs);
+                  setScenarioId(s.id);
+                  setFlowStrategy(null);
+                  setDecouple(null);
+                }}
+              >
+                {s.name}
+              </button>
+            ))}
+            <a
+              className="self-center text-sm underline underline-offset-4 sm:ml-auto"
+              href="#explore"
+            >
+              Edit all inputs ↓
+            </a>
+          </div>
+          <Stress
+            inputs={inputs}
+            importance={importance}
+            change={(key, value) => {
+              setInputs((prev) => ({ ...prev, [key]: value }));
+              setScenarioId(null);
+              setFlowStrategy(null);
+              setDecouple(null);
+            }}
+          />
+          <div className="mt-8">
+            <FlowDiagram
+              strategy={shown}
+              decouple={stage}
+              playing={playing}
+              onTogglePlay={() => setPlaying((p) => !p)}
+            />
           </div>
         </section>
 
@@ -166,17 +205,30 @@ function Index() {
             <Marker n="01">Choose a route</Marker>
             <h2 className="mt-4 font-display text-4xl font-light sm:text-5xl">Try a scenario</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Select a route to reroute the markers in Fig. 1 (arrow keys work too). It defaults to the current best fit.
+              Select a route to reroute the markers in Fig. 1 (arrow keys work too). It defaults to
+              the current best fit.
             </p>
             <div className="mt-6" aria-live="polite">
-              <RouteRail results={results} bestId={best.id} selected={shown} onSelect={selectRoute} />
+              <RouteRail
+                results={results}
+                bestId={best.id}
+                selected={shown}
+                onSelect={selectRoute}
+              />
             </div>
-            <p className="mt-6 border-l-4 border-accent pl-4 font-display text-xl leading-snug sm:text-2xl" aria-live="polite">
-              <span className="mb-1 block font-mono text-[11px] uppercase not-italic tracking-widest text-accent">Key takeaway</span>
+            <p
+              className="mt-6 border-l-4 border-accent pl-4 font-display text-xl leading-snug sm:text-2xl"
+              aria-live="polite"
+            >
+              <span className="mb-1 block font-mono text-[11px] uppercase not-italic tracking-widest text-accent">
+                Key takeaway
+              </span>
               {takeaway}
             </p>
 
-            <div className="mt-14"><Marker n="02">Decision parameters</Marker></div>
+            <div className="mt-14">
+              <Marker n="02">Decision parameters</Marker>
+            </div>
             <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
               <Controls
                 inputs={inputs}
@@ -196,46 +248,97 @@ function Index() {
               <div className="min-w-0">
                 <p className="marker-num">Annotation</p>
                 <h3 className="mt-2 font-display text-3xl font-light leading-tight">
-                  Why <span className={STRATEGY_CLASS[best.id].text}>{STRATEGY_META[best.id].name}</span> currently fits best
+                  Why{" "}
+                  <span className={STRATEGY_CLASS[best.id].text}>
+                    {STRATEGY_META[best.id].name}
+                  </span>{" "}
+                  currently fits best
                 </h3>
                 <ol className="mt-5 space-y-3">
                   {reasons.map((r, i) => (
-                    <li key={r} className="grid grid-cols-[2rem_minmax(0,1fr)] border-t pt-3 text-base">
-                      <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <li
+                      key={r}
+                      className="grid grid-cols-[2rem_minmax(0,1fr)] border-t pt-3 text-base"
+                    >
+                      <span className="font-mono text-xs text-accent">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       <span>{r}</span>
                     </li>
                   ))}
                 </ol>
-                <p className="mt-5 text-xs text-muted-foreground">Close scores mean the trade-off is genuinely balanced.</p>
+                <p className="mt-5 text-xs text-muted-foreground">
+                  Close scores mean the trade-off is genuinely balanced.
+                </p>
                 <div className="mt-8 border-t pt-4">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">How to explore</p>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                    How to explore
+                  </p>
                   <ol className="mt-2 space-y-1 text-sm">
-                    <li><span className="font-mono text-accent">a.</span> Pick <em>Stable</em>, <em>Volatile</em> or <em>High-variety</em> to load a preset.</li>
-                    <li><span className="font-mono text-accent">b.</span> Move a gauge and watch the four scores and the fit index re-rank live.</li>
-                    <li><span className="font-mono text-accent">c.</span> Switch routes above to see where stock sits in Fig. 1.</li>
+                    <li>
+                      <span className="font-mono text-accent">a.</span> Pick <em>Stable</em>,{" "}
+                      <em>Volatile</em> or <em>High-variety</em> to load a preset.
+                    </li>
+                    <li>
+                      <span className="font-mono text-accent">b.</span> Move a gauge and watch the
+                      four scores and the fit index re-rank live.
+                    </li>
+                    <li>
+                      <span className="font-mono text-accent">c.</span> Switch routes above to see
+                      where stock sits in Fig. 1.
+                    </li>
                   </ol>
                 </div>
               </div>
             </div>
 
-            <div className="mt-14"><Marker n="03">Strategy profile</Marker></div>
+            <div className="mt-14">
+              <Marker n="03">Strategy profile</Marker>
+            </div>
             <h3 className="mt-4 font-display text-3xl font-light">Live comparison</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Each scale runs 0–100; the larger marker is the route selected in § 01.</p>
-            <div className="mt-5"><StrategyProfile results={results} selected={shown} /></div>
-
-            <div className="mt-14"><Marker n="04">What drives the fit</Marker></div>
-            <h3 className="mt-4 font-display text-3xl font-light">Inputs, outcomes and your priorities</h3>
-            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">The table shows how each input moves each score for one route. Re-weight the four outcomes to see which route fits your priorities.</p>
-            <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
-              <SensitivityTable inputs={inputs} strategy={tableStrategy ?? shown} onStrategy={setTableStrategy} />
-              <ImportancePanel inputs={inputs} importance={importance} results={results}
-                onChange={(k, v) => setImportance((p) => ({ ...p, [k]: v }))} onReset={() => setImportance(DEFAULT_IMPORTANCE)} />
+            <p className="mt-1 text-sm text-muted-foreground">
+              Each scale runs 0–100; the larger marker is the route selected in § 01.
+            </p>
+            <div className="mt-5">
+              <StrategyProfile results={results} selected={shown} />
             </div>
 
-            <div className="mt-14"><Marker n="05">Decoupling point</Marker></div>
+            <div className="mt-14">
+              <Marker n="04">What drives the fit</Marker>
+            </div>
+            <h3 className="mt-4 font-display text-3xl font-light">
+              Inputs, outcomes and your priorities
+            </h3>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+              The table shows how each input moves each score for one route. Re-weight the four
+              outcomes to see which route fits your priorities.
+            </p>
+            <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+              <SensitivityTable
+                inputs={inputs}
+                strategy={tableStrategy ?? shown}
+                onStrategy={setTableStrategy}
+              />
+              <ImportancePanel
+                inputs={inputs}
+                importance={importance}
+                results={results}
+                onChange={(k, v) => setImportance((p) => ({ ...p, [k]: v }))}
+                onReset={() => setImportance(DEFAULT_IMPORTANCE)}
+              />
+            </div>
+
+            <div className="mt-14">
+              <Marker n="05">Decoupling point</Marker>
+            </div>
             <h3 className="mt-4 font-display text-3xl font-light">Move the stock point</h3>
-            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Where stock waits decides what is built ahead and how long a customer waits. Choosing a route above resets it.</p>
-            <div className="mt-6"><DecouplingPanel inputs={inputs} stage={stage} onStage={setDecouple} /></div>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+              Where stock waits decides what is built ahead and how long a customer waits. Choosing
+              a route above resets it.
+            </p>
+            <div className="mt-6">
+              <DecouplingPanel inputs={inputs} stage={stage} onStage={setDecouple} />
+            </div>
           </div>
         </section>
 
@@ -244,9 +347,10 @@ function Index() {
           <Marker n="06">Method</Marker>
           <h2 className="mt-4 font-display text-4xl font-light">How the model works</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground">
-            This is a heuristic teaching model: hand-picked coefficients express textbook directions of effect and are not fitted to any data.
-            Inputs are 0–100 sliders, normalised to 0–1 (P predictability, V variety, L supplier lead-time variability,
-            C commonality, T tolerance); each score is clamped to 0–100.
+            This is a heuristic teaching model: hand-picked coefficients express textbook directions
+            of effect and are not fitted to any data. Inputs are 0–100 sliders, normalised to 0–1 (P
+            predictability, V variety, L supplier lead-time variability, C commonality, T
+            tolerance); each score is clamped to 0–100.
           </p>
           <div className="mt-6 border-y-2 rule-strong md:hidden">
             <h3 className="sr-only">Heuristic formulas per strategy</h3>
@@ -256,9 +360,18 @@ function Index() {
                   <dt className="font-medium">{row.metric}</dt>
                   <dd className="mt-3 space-y-2">
                     {METHOD_ORDER.map((id) => (
-                      <div key={id} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3">
-                        <span className={`font-mono text-[11px] uppercase tracking-wider ${STRATEGY_CLASS[id].text}`}>{STRATEGY_META[id].short}</span>
-                        <span className="min-w-0 break-words font-mono text-xs leading-relaxed">{row.values[id]}</span>
+                      <div
+                        key={id}
+                        className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3"
+                      >
+                        <span
+                          className={`font-mono text-[11px] uppercase tracking-wider ${STRATEGY_CLASS[id].text}`}
+                        >
+                          {STRATEGY_META[id].short}
+                        </span>
+                        <span className="min-w-0 break-words font-mono text-xs leading-relaxed">
+                          {row.values[id]}
+                        </span>
                       </div>
                     ))}
                   </dd>
@@ -270,59 +383,105 @@ function Index() {
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Heuristic formulas per strategy</caption>
               <thead className="border-b bg-secondary/60 font-mono text-xs uppercase tracking-wider">
-                <tr><th className="p-3">Score</th><th className="p-3">Push</th><th className="p-3">Pull</th><th className="p-3">Hybrid</th></tr>
+                <tr>
+                  <th className="p-3">Score</th>
+                  <th className="p-3">Push</th>
+                  <th className="p-3">Pull</th>
+                  <th className="p-3">Hybrid</th>
+                </tr>
               </thead>
               <tbody className="font-mono text-xs">
                 {METHOD_ROWS.map((row) => (
                   <tr key={row.metric} className="border-b last:border-b-0">
                     <th className="p-3 font-sans font-medium">{row.metric}</th>
-                    {METHOD_ORDER.map((id) => <td key={id} className="p-3">{row.values[id]}</td>)}
+                    {METHOD_ORDER.map((id) => (
+                      <td key={id} className="p-3">
+                        {row.values[id]}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
             </table>
+            <p className="mt-3 text-sm">
+              The stress test runs the same model from 0 to 100 in steps of five. It shows tied
+              leaders together. The shortcut finds the nearest tested value where all current
+              leaders lose first place, preferring the lower value at equal distance. The route
+              diagram shows the first tied strategy in model order.
+            </p>
           </div>
           <div className="mt-8 border-l-4 border-accent pl-5">
             <h3 className="font-medium">Fit index</h3>
             <div className="mt-2 font-mono text-xs leading-relaxed sm:text-sm">
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span>fit =</span><span>[</span>
+                <span>fit =</span>
+                <span>[</span>
                 <span className="whitespace-nowrap">0.30·(100−cost) +</span>
                 <span className="whitespace-nowrap">0.25·(100−inventory) +</span>
-                <span className="whitespace-nowrap">w<sub>R</sub>·responsiveness +</span>
+                <span className="whitespace-nowrap">
+                  w<sub>R</sub>·responsiveness +
+                </span>
                 <span className="whitespace-nowrap">0.15·(100−complexity)</span>
                 <span>] ÷ Σw</span>
               </p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span>where</span><span className="whitespace-nowrap">w<sub>R</sub> = 0.15 + 0.30·(1−T),</span><span className="whitespace-nowrap">each w × importance ÷ 50</span>
+                <span>where</span>
+                <span className="whitespace-nowrap">
+                  w<sub>R</sub> = 0.15 + 0.30·(1−T),
+                </span>
+                <span className="whitespace-nowrap">each w × importance ÷ 50</span>
               </p>
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">Responsiveness counts for more when customers tolerate less waiting. Importance sliders default to 50, which leaves the base weights unchanged.</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Responsiveness counts for more when customers tolerate less waiting. Importance
+              sliders default to 50, which leaves the base weights unchanged.
+            </p>
           </div>
           <div className="mt-6 border-l-4 border-foreground pl-5">
             <h3 className="font-medium">Decoupling point</h3>
-            <p className="mt-2 font-mono text-xs leading-relaxed sm:text-sm">lead time = 5 + (4 − d)·(15 + 10L)</p>
-            <p className="mt-2 text-sm text-muted-foreground">d is the stock stage (0 Supplier … 4 Customer). Inventory and responsiveness come from the nearest archetype: d = 0 pull, 1–2 hybrid, 3–4 push.</p>
+            <p className="mt-2 font-mono text-xs leading-relaxed sm:text-sm">
+              lead time = 5 + (4 − d)·(15 + 10L)
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              d is the stock stage (0 Supplier … 4 Customer). Inventory and responsiveness come from
+              the nearest archetype: d = 0 pull, 1–2 hybrid, 3–4 push.
+            </p>
           </div>
 
-
-          <div className="mt-14"><Marker n="07">Assumptions & limitations</Marker></div>
+          <div className="mt-14">
+            <Marker n="07">Assumptions & limitations</Marker>
+          </div>
           <div className="mt-6 grid gap-10 md:grid-cols-2">
             <div id="assumptions">
               <h2 className="font-display text-2xl">Assumptions</h2>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
                 <li>One fictional consumer-technology manufacturer, one market, one period.</li>
-                <li>Effects are linear and independent apart from the explicit interaction terms shown.</li>
-                <li>Push holds finished goods; pull holds almost nothing; hybrid holds common components.</li>
+                <li>
+                  Effects are linear and independent apart from the explicit interaction terms
+                  shown.
+                </li>
+                <li>
+                  Push holds finished goods; pull holds almost nothing; hybrid holds common
+                  components.
+                </li>
                 <li>Scenario presets are synthetic values picked to illustrate each archetype.</li>
               </ul>
             </div>
             <div id="limitations" className="scroll-mt-4">
               <h2 className="font-display text-2xl">Limitations</h2>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
-                <li>An educational heuristic — not an optimiser, forecast, recommendation or cost model.</li>
-                <li>No real company, data, prices or service levels; scores are relative, unitless 0–100 values.</li>
-                <li>Ignores capacity, transport modes, network geography, capital cost and multi-echelon effects.</li>
+                <li>
+                  An educational heuristic — not an optimiser, forecast, recommendation or cost
+                  model.
+                </li>
+                <li>
+                  No real company, data, prices or service levels; scores are relative, unitless
+                  0–100 values.
+                </li>
+                <li>
+                  Ignores capacity, transport modes, network geography, capital cost and
+                  multi-echelon effects.
+                </li>
                 <li>Not a recreation of the original assignment, case study or its conclusions.</li>
               </ul>
             </div>
@@ -334,26 +493,61 @@ function Index() {
           <Marker n="08">Coursework mapping</Marker>
           <h2 className="mt-4 font-display text-4xl font-light">Coursework theme mapping</h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            General themes from the SRH Hamburg supply-chain coursework (2023–2024) that informed what this prototype lets you
-            explore. The four routes in the opening are student proposals, not company outcomes.
+            General themes from the SRH Hamburg supply-chain coursework (2023–2024) that informed
+            what this prototype lets you explore. This independent 2026 rebuild uses Lovable and AI
+            assistance. It models only push–pull planning with synthetic data. The collaborative TCL
+            Multimedia coursework considered four student proposals.
           </p>
+          <ul className="mt-4 text-sm">
+            {OPTIONS.map((o) => (
+              <li key={o}>— {o}</li>
+            ))}
+          </ul>
           <dl className="mt-6 grid border-t sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ["Strategic alignment", "Fit index weights responsiveness against efficiency based on customer tolerance."],
-              ["Smart products & services", "Context only: the coursework’s “dual+” and ecosystem proposals are not modelled here."],
-              ["Push / pull planning", "Three archetypes and the moving stock-holding point in the flow diagram."],
-              ["Supplier flexibility", "Lead-time variability slider and its effect on pull and hybrid."],
-              ["Product variety", "Variety slider raising push inventory and all complexity scores."],
-              ["Network choices", "Where stock sits along supplier → customer; deeper network design is out of scope."],
+              [
+                "Strategic alignment",
+                "Fit index weights responsiveness against efficiency based on customer tolerance.",
+              ],
+              [
+                "Smart products & services",
+                "Context only: the coursework’s “dual+” and ecosystem proposals are not modelled here.",
+              ],
+              [
+                "Push / pull planning",
+                "Three archetypes and the moving stock-holding point in the flow diagram.",
+              ],
+              [
+                "Supplier flexibility",
+                "Lead-time variability slider and its effect on pull and hybrid.",
+              ],
+              [
+                "Product variety",
+                "Variety slider raising push inventory and all complexity scores.",
+              ],
+              [
+                "Network choices",
+                "Where stock sits along supplier → customer; deeper network design is out of scope.",
+              ],
             ].map(([t, d], i) => (
               <div key={t} className="border-b py-4 pr-6">
-                <dt className="font-medium"><span className="mr-2 font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>{t}</dt>
+                <dt className="font-medium">
+                  <span className="mr-2 font-mono text-[11px] text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {t}
+                </dt>
                 <dd className="mt-1 text-xs text-muted-foreground">{d}</dd>
               </div>
             ))}
           </dl>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground" aria-label="Skills demonstrated">
-            {SKILLS.map((s) => <li key={s}>+ {s}</li>)}
+          <ul
+            className="mt-8 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground"
+            aria-label="Skills demonstrated"
+          >
+            {SKILLS.map((s) => (
+              <li key={s}>+ {s}</li>
+            ))}
           </ul>
         </section>
       </main>
@@ -361,12 +555,30 @@ function Index() {
       <footer className="mx-auto max-w-6xl px-5">
         <div className="space-y-1 border-t-2 rule-strong py-8 text-xs text-muted-foreground">
           <p>
-            University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. Built by Harsh Patil with Lovable and AI assistance.
+            University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case,
+            2023–2024; independently rebuilt as an interactive demo in 2026. Built by Harsh Patil
+            with Lovable and AI assistance.
           </p>
           <p>All data is synthetic; the manufacturer is fictional. MIT licence for this rebuild.</p>
           <p className="pt-2 text-foreground">
-            Built by Harsh Patil · <a href="https://linkedin.com/in/harshpatil05" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">LinkedIn</a>
-            {" · "}<a href="https://github.com/harshpatil01" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">GitHub</a>
+            Built by Harsh Patil ·{" "}
+            <a
+              href="https://linkedin.com/in/harshpatil05"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-accent"
+            >
+              LinkedIn
+            </a>
+            {" · "}
+            <a
+              href="https://github.com/harshpatil01"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-accent"
+            >
+              GitHub
+            </a>
           </p>
         </div>
       </footer>

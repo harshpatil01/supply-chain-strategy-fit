@@ -28,6 +28,14 @@ Informed only by general SRH Hamburg coursework themes (2023–2024): aligning c
 ## Synthetic-data notice
 Every input, preset and result is synthetic. Scores are unitless 0–100 values meant for comparison within the app only.
 
+## Strategy stress test
+
+University Project (SRH Hamburg) · Rebuilt as an interactive demo in 2026.
+
+Select a scenario and vary one input from 0 to 100 in steps of five. The chart and CSV use the same fit scores as the simulator, holding the remaining inputs and importance settings fixed. A tie shows both leaders. The shortcut jumps to the closest tested value where all current leaders drop out of first place, choosing the lower value at equal distance.
+
+Try Stable demand with default priorities. Push leads at 85, Push and Pull tie at 70, and Pull leads at 65. These illustrative scores depend on the assumed formulas. The CSV includes all five inputs, four priorities, three fit scores and the leaders for every run.
+
 ## Features
 Visual direction: an editorial decision workbench — warm ivory paper, deep ink typography, a restrained safety-orange accent, numbered § section markers and thin rule lines instead of dashboard cards.
 
