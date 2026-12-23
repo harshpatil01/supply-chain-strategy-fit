@@ -81,10 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Supply Chain Strategy Fit: TCL Multimedia Case — interactive demo" },
+      { title: "Supply Chain Strategy Fit · Push, Pull & Hybrid Strategy Analysis" },
       { name: "description", content: "University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. The company modelled here is fictional and no case data is used. Push/pull/hybrid strategy-fit simulator made with Lovable and AI assistance." },
       { name: "author", content: "Harsh Patil" },
-      { property: "og:title", content: "Supply Chain Strategy Fit: TCL Multimedia Case — interactive demo" },
+      { name: "twitter:title", content: "Supply Chain Strategy Fit" },
+      { property: "og:title", content: "Supply Chain Strategy Fit" },
       { property: "og:description", content: "University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. The company modelled here is fictional and no case data is used. Push/pull/hybrid strategy-fit simulator made with Lovable and AI assistance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

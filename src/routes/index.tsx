@@ -22,7 +22,7 @@ import {
 } from "@/lib/model";
 
 const SITE_URL = "https://supply-chain-strategy-fit.lovable.app";
-const TITLE = "Supply Chain Strategy Fit: TCL Multimedia Case — interactive demo";
+const TITLE = "Supply Chain Strategy Fit · Push, Pull & Hybrid Strategy Analysis";
 const DESC =
   "University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. The company modelled here is fictional and no case data is used. Push/pull/hybrid strategy-fit simulator made with Lovable and AI assistance.";
 
@@ -31,7 +31,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
+      { name: "twitter:title", content: "Supply Chain Strategy Fit" },
+      { property: "og:title", content: "Supply Chain Strategy Fit" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },

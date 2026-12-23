@@ -1,4 +1,6 @@
-# Supply Chain Strategy Fit: TCL Multimedia Case
+# Supply Chain Strategy Fit
+
+**Push, Pull & Hybrid Strategy Analysis**
 
 > University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026.
 
