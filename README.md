@@ -2,7 +2,7 @@
 
 **Push, Pull & Hybrid Strategy Analysis**
 
-> University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026.
+> University project (SRH University), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026.
 
 **Live demo:** [supply-chain-strategy-fit.lovable.app](https://supply-chain-strategy-fit.lovable.app)
 
@@ -20,19 +20,19 @@ An interactive learning simulator that asks: *how should a fictional consumer-te
 - **Data:** a wholly fictional manufacturer and fully synthetic inputs and results.
 
 ## Coursework question → options considered → what this demo explores
-- **Coursework question (paraphrased):** how should a global TV manufacturer improve its production and delivery supply-chain capability while shifting toward smart products and services in a changing market? (Collaborative SRH Hamburg coursework, Semester 1, Supply Chain Planning, 2023–2024.)
+- **Coursework question (paraphrased):** how should a global TV manufacturer improve its production and delivery supply-chain capability while shifting toward smart products and services in a changing market? (Collaborative SRH University coursework, Semester 1, Supply Chain Planning, 2023–2024.)
 - **Routes proposed in the coursework:** supplier investment / backward integration; vertical integration and ecosystem building; a “dual+” direction (intelligence + Internet, products + services); push–pull planning. These were student proposals for discussion — not implemented, verified or measured company outcomes.
 - **What this demo explores:** the push–pull planning theme only, as Harsh Patil's independent 2026 rebuild: a heuristic simulator of push, pull and hybrid postponement for a fictional manufacturer with synthetic inputs, made with Lovable and AI assistance. The other coursework routes remain context and are not modelled. This is not the original case solution or a real business recommendation.
 
 ## Source and theme note
-Informed only by general SRH Hamburg coursework themes (2023–2024): aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild by Harsh Patil, made with Lovable and AI assistance. It contains no case-study text, case dataset, original numerical results, slide visuals, paid material, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
+Informed only by general SRH University coursework themes (2023–2024): aligning corporate and supply-chain strategy, push/pull planning, supplier flexibility, product variety and network choices. The original coursework analysis was collaborative. This repository is an independent 2026 rebuild by Harsh Patil, made with Lovable and AI assistance. It contains no case-study text, case dataset, original numerical results, slide visuals, paid material, charts, scores, conclusions or distinctive case details, and is not a recreation of the original assignment.
 
 ## Synthetic-data notice
 Every input, preset and result is synthetic. Scores are unitless 0–100 values meant for comparison within the app only.
 
 ## Strategy stress test
 
-University Project (SRH Hamburg) · Rebuilt as an interactive demo in 2026.
+University Project (SRH University) · Rebuilt as an interactive demo in 2026.
 
 Select a scenario and vary one input from 0 to 100 in steps of five. The chart and CSV use the same fit scores as the simulator, holding the remaining inputs and importance settings fixed. A tie shows both leaders. The shortcut jumps to the closest tested value where all current leaders drop out of first place, choosing the lower value at equal distance.
 
@@ -83,7 +83,7 @@ bun run test     # calculation tests in src/test/model.test.ts
 Built by Harsh Patil · [LinkedIn](https://linkedin.com/in/harshpatil05) · [GitHub](https://github.com/harshpatil01)
 
 ## Attribution
-The 2026 interactive implementation is an independent rebuild by Harsh Patil, made with AI assistance (Lovable). The original SRH Hamburg coursework (2023–2024) was collaborative work, and this project does not claim sole authorship of it.
+The 2026 interactive implementation is an independent rebuild by Harsh Patil, made with AI assistance (Lovable). The original SRH University coursework (2023–2024) was collaborative work, and this project does not claim sole authorship of it.
 
 ## Licence
 MIT for the code of this rebuild — see [LICENSE](LICENSE).

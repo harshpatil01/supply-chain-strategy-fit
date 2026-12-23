@@ -24,7 +24,7 @@ import {
 const SITE_URL = "https://supply-chain-strategy-fit.lovable.app";
 const TITLE = "Supply Chain Strategy Fit · Push, Pull & Hybrid Strategy Analysis";
 const DESC =
-  "University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. The company modelled here is fictional and no case data is used. Push/pull/hybrid strategy-fit simulator made with Lovable and AI assistance.";
+  "University project (SRH University), collaborative coursework on the TCL Multimedia case, 2023–2024; independently rebuilt as an interactive demo in 2026. The company modelled here is fictional and no case data is used. Push/pull/hybrid strategy-fit simulator made with Lovable and AI assistance.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -152,7 +152,7 @@ function Index() {
                 for orders or finish assembly later.
               </p>
               <p className="mt-3 text-xs text-muted-foreground">
-                University Project (SRH Hamburg) · 2023–2024 · Interactive rebuild in 2026 ·
+                University Project (SRH University) · 2023–2024 · Interactive rebuild in 2026 ·
                 Illustrative scores
               </p>
             </div>
@@ -494,7 +494,7 @@ function Index() {
           <Marker n="08">Coursework mapping</Marker>
           <h2 className="mt-4 font-display text-4xl font-light">Coursework theme mapping</h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            General themes from the SRH Hamburg supply-chain coursework (2023–2024) that informed
+            General themes from the SRH University supply-chain coursework (2023–2024) that informed
             what this prototype lets you explore. This independent 2026 rebuild uses Lovable and AI
             assistance. It models only push–pull planning with synthetic data. The collaborative TCL
             Multimedia coursework considered four student proposals.
@@ -556,7 +556,7 @@ function Index() {
       <footer className="mx-auto max-w-6xl px-5">
         <div className="space-y-1 border-t-2 rule-strong py-8 text-xs text-muted-foreground">
           <p>
-            University project (SRH Hamburg), collaborative coursework on the TCL Multimedia case,
+            University project (SRH University), collaborative coursework on the TCL Multimedia case,
             2023–2024; independently rebuilt as an interactive demo in 2026. Built by Harsh Patil
             with Lovable and AI assistance.
           </p>
